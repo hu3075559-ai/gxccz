@@ -117,6 +117,7 @@ URLS = [("/", "工序查查站 - 机加工工序库与加工费计算器", "1.0"
 
 # ---------- 工序页 ----------
 for p in PROCESSES:
+    verified = p.get("verified", SITE["verified"])
     url = f"{C}/gongxu/{p['slug']}/"
     title = f"{p['kw']} - 工序查查站"
     desc = p["lead"][:110]
@@ -135,7 +136,7 @@ for p in PROCESSES:
 <p>{html.escape(p['pricing'])}</p>
 {table(p['rates'])}
 <div class="note">{SITE['data_note']}</div>
-<p class="meta">本页数据核验日期：{SITE['verified']}</p>
+<p class="meta">本页数据核验日期：{verified}</p>
 <h2>影响价格的因素</h2>
 <ul>{''.join(f'<li>{html.escape(x)}</li>' for x in p['factors'])}</ul>{more_html(p.get('more', []))}
 {faq_html(p['faq'])}
