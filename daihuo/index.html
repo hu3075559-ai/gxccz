@@ -235,6 +235,12 @@
 </div>
 <script>
   var $ = function (id) { return document.getElementById(id); };
+  // HTML 转义：商品标题来自淘宝联盟，含引号/尖括号会破坏属性与结构
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   var IMG_PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#1d1710"/><text x="300" y="400" fill="#b5a88f" font-size="30" text-anchor="middle">商品图加载失败</text></svg>');
   var state = { item: null, modelData: '', tryonUrl: '', style: 'street', batch: 1, lastItems: null };
   var adminEl = $('adminCode');
