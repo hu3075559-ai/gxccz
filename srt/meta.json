@@ -1,0 +1,47 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "srt",
+  "name": "双语字幕",
+  "url": "https://gxccz.com/srt/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "双语字幕/视频转字幕/中英字幕/SRT字幕/语音识别翻译"
+  },
+  "title": "双语字幕 · 视频/音频自动生成中英双语 SRT 字幕",
+  "description": "双语字幕：上传 10 分钟以内的视频或音频，自动识别语音并翻译，生成中英双语 SRT 字幕文件。中文视频出英文字幕，外语视频出中文字幕，下载即可导入剪映、PR、播放器。每天免费 3 次。",
+  "h1": "",
+  "faq": [
+    {
+      "q": "支持哪些文件？",
+      "a": "常见的视频和音频格式都可以，单个文件最长 10 分钟、最大 100MB。"
+    },
+    {
+      "q": "收费吗？需要注册吗？",
+      "a": "免费使用，不用注册，每个访客每天可免费生成 3 次。"
+    },
+    {
+      "q": "字幕是怎么生成的？",
+      "a": "先用 AI 把语音转成文字，再逐段翻译，输出中英双语对照的 SRT 文件，可直接下载导入剪映等剪辑软件。"
+    },
+    {
+      "q": "生成要多久？",
+      "a": "一般 1–3 分钟，取决于文件时长和当时排队情况。"
+    }
+  ],
+  "schema_type": "FAQPage",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/srt",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "双语字幕 · 视频自动生成双语 SRT 字幕",
+    "description": "视频拖进来，双语字幕出去：自动识别语音＋翻译，一条字幕两行字（原文＋译文），可直接导入剪映等剪辑软件。每天免费 3 次。",
+    "url": "https://gxccz.com/srt/"
+  }
+}

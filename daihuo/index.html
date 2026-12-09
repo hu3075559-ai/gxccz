@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 换装带货工坊 · 女装试穿、文案、视频脚本一站生成</title>
+<meta name="description" content="搜淘宝女装、上传模特照片 AI 换装出街拍感效果图，再一键生成带货文案和视频脚本。免费开放，每日限次。">
+<link rel="canonical" href="https://gxccz.com/daihuo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="实用工具箱">
+<meta property="og:title" content="AI 换装带货工坊 · 女装试穿、文案、视频脚本一站生成">
+<meta property="og:description" content="搜淘宝女装、上传模特照片 AI 换装出街拍感效果图，再一键生成带货文案和视频脚本。免费开放，每日限次。">
+<meta property="og:url" content="https://gxccz.com/daihuo/">
+<meta property="og:image" content="https://gxccz.com/daihuo/og-daihuo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://gxccz.com/daihuo/og-daihuo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 换装带货工坊 · 女装试穿、文案、视频脚本一站生成">
+<meta name="twitter:description" content="搜淘宝女装、上传模特照片 AI 换装出街拍感效果图，再一键生成带货文案和视频脚本。免费开放，每日限次。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #14100c; color: #ece5d8; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { text-align: center; padding: 18px 0 4px; }
+  header h1 { font-size: 30px; color: #e8c476; letter-spacing: 2px; }
+  header p { color: #a2937d; margin-top: 8px; font-size: 14px; }
+  .card { background: #1e1811; border: 1px solid #3a2f22; border-radius: 14px; padding: 22px; margin-top: 22px; }
+  .card h2 { font-size: 17px; color: #e8c476; margin-bottom: 6px; }
+  .card h2 .step { display: inline-block; background: linear-gradient(180deg, #e8c476, #c9a24d); color: #241a08; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center; font-size: 14px; margin-right: 8px; }
+  label { display: block; font-size: 13px; color: #a2937d; margin: 14px 0 6px; }
+  input[type=text], input[type=password], select, textarea { width: 100%; background: #14100c; border: 1px solid #3a2f22; border-radius: 9px; color: #ece5d8; padding: 11px 13px; font-size: 15px; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: #e8c476; }
+  textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 200px; }
+  .btn { display: inline-block; background: linear-gradient(180deg, #e8c476, #c9a24d); color: #241a08; border: none; border-radius: 10px; padding: 13px 34px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: #e8c476; border: 1px solid #c9a24d; padding: 8px 20px; font-size: 14px; margin-top: 12px; }
+  .chips { margin-top: 10px; }
+  .chip { display: inline-block; border: 1px solid #3a2f22; color: #cbbd9d; border-radius: 999px; padding: 5px 14px; font-size: 13px; margin: 0 8px 8px 0; cursor: pointer; background: #14100c; }
+  .chip:hover { border-color: #e8c476; color: #e8c476; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 16px; }
+  .item { background: #14100c; border: 2px solid #3a2f22; border-radius: 12px; overflow: hidden; cursor: pointer; position: relative; }
+  .item.sel { border-color: #e8c476; }
+  .item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .item .info { padding: 10px 12px; }
+  .item .t { font-size: 13px; line-height: 1.5; height: 40px; overflow: hidden; }
+  .item .p { color: #e8c476; font-weight: 700; margin-top: 6px; }
+  .item .p s { color: #a2937d; font-weight: 400; font-size: 12px; margin-left: 6px; }
+  .item .s { color: #a2937d; font-size: 12px; margin-top: 2px; }
+  .item a { color: #c9a24d; font-size: 12px; }
+  .badge { position: absolute; top: 8px; left: 8px; background: linear-gradient(180deg, #e8c476, #c9a24d); color: #241a08; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; z-index: 2; }
+  .selcard { display: flex; gap: 12px; align-items: center; background: #14100c; border: 1px solid #3a2f22; border-radius: 12px; padding: 10px 12px; margin-top: 14px; }
+  .selcard img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+  .selcard .st { font-size: 14px; line-height: 1.5; }
+  .selcard .sp { color: #e8c476; font-weight: 700; font-size: 13px; }
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .pill { border: 1px solid #3a2f22; border-radius: 12px; padding: 10px 14px; cursor: pointer; background: #14100c; flex: 1 1 22%; min-width: 140px; }
+  .pill.sel { border-color: #e8c476; background: #241b0e; }
+  .pill:focus-visible { outline: 2px solid #e8c476; outline-offset: 2px; }
+  .pill b { color: #ece5d8; display: block; font-size: 14px; margin-bottom: 2px; }
+  .pill span { color: #b5a88f; font-size: 12px; }
+  .stage { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; margin: 16px auto 0; max-width: 940px; align-items: stretch; }
+  .styleCol { display: flex; flex-direction: column; width: 172px; }
+  .styleCap { text-align: center; color: #b5a88f; font-size: 13px; }
+  .styleCol .pills { flex: 1; flex-direction: column; flex-wrap: nowrap; justify-content: space-between; margin-top: 8px; }
+  .styleCol .pill { flex: none; min-width: 0; padding: 8px 10px; text-align: center; }
+  .styleCol .pill b { font-size: 13px; }
+  .styleCol .pill span { font-size: 11px; }
+  @media (max-width: 720px) {
+    .stage { grid-template-columns: 1fr; max-width: 420px; }
+    .styleCol { width: auto; }
+    .styleCol .pills { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
+    .styleCol .pill { flex: 1 1 28%; }
+  }
+  .frame { border: 2px dashed #3a2f22; border-radius: 14px; aspect-ratio: 9 / 16; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #14100c; }
+  .frame.clickable { cursor: pointer; }
+  .frame.clickable:hover { border-color: #e8c476; }
+  .frame img.photo { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .frame .ph { text-align: center; color: #a2937d; padding: 30px 20px; line-height: 1.9; font-size: 14px; }
+  .frame .ph .big { font-size: 30px; color: #e8c476; display: block; margin-bottom: 6px; }
+  .frame .tag { position: absolute; top: 10px; left: 10px; background: rgba(20,16,12,.78); color: #e8c476; padding: 3px 12px; border-radius: 999px; font-size: 12px; z-index: 2; }
+  .resultbox { white-space: pre-wrap; line-height: 1.85; font-size: 15.5px; background: #14100c; border: 1px solid #3a2f22; border-radius: 10px; padding: 18px; min-height: 100px; margin-top: 14px; }
+  .muted { color: #b5a88f; font-size: 13px; }
+  .err { color: #e88a7a; }
+  .hidden { display: none; }
+  .notice { margin-top: 22px; background: linear-gradient(180deg, #e8c476, #c9a24d); color: #241a08; border-radius: 14px; padding: 16px 22px; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.75; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI 换装带货工坊</h1>
+    <p>搜女装 → 传模特图换装出片 → 生成文案 → 出视频脚本 · 免费开放，每日限次</p>
+  </header>
+
+  <div class="card">
+    <h2><span class="step">1</span>搜一件女装</h2>
+    <p class="muted">只挑正在热卖的爆款好货 · 点任意一件，立刻换装上身<br>不用挑花眼：热卖榜上有的，才配让你试穿</p>
+    <div class="row">
+      <div style="flex:3"><label>关键词</label><input type="text" id="q" placeholder="如：法式连衣裙 / 羊毛针织衫 / 羽绒服"></div>
+      <div style="flex:1"><label>&nbsp;</label><button class="btn" id="searchBtn" style="margin-top:0;width:100%">搜索</button></div>
+    </div>
+    <div id="chipsMineWrap" class="hidden"><div class="muted" style="font-size:12px;margin-top:10px">按你看过的（记录只存在这台设备上，不上传）</div><div class="chips" id="chipsMine" style="margin-top:6px"></div></div>
+    <div class="muted" style="font-size:12px;margin-top:10px">正在热卖（按实时销量排）</div>
+    <div class="chips" id="chips" style="margin-top:6px"></div>
+    <span class="muted" id="searchStatus"></span>
+    <div class="grid" id="grid"></div>
+    <div id="moreRow" class="hidden" style="text-align:center">
+      <button class="btn ghost" id="moreBtn" style="font-size:15px;padding:10px 34px">没有满意的？换一批</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>上传模特图，AI 换装</h2>
+    <p class="muted">请上传本人或已获授权的模特照片。照片只用于本次生成，原图不保存；效果图链接 24 小时内有效。换装每天免费 3 次。</p>
+    <div id="selCard" class="selcard hidden">
+      <img id="selThumb" alt="已选商品图">
+      <div style="flex:1">
+        <div class="st" id="selTitle">未选商品</div>
+        <div id="selChips" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="frame clickable" id="modelFrame" title="点击上传模特图">
+        <span class="tag">模特原图</span>
+        <div class="ph" id="modelPh"><span class="big">＋</span>点击上传模特照片<br><span class="muted">正脸清晰、光线均匀、无遮挡<br>人脸保持会明显更好<br>支持拖拽图片进来，或 Ctrl+V 粘贴</span></div>
+        <img class="photo hidden" id="modelPreview" alt="模特图">
+      </div>
+      <div class="styleCol">
+        <div class="styleCap">照片风格</div>
+        <div class="pills" id="stylePills">
+      <div class="pill sel" tabindex="0" role="button" data-style="street"><b>街拍抓拍</b><span>行走回眸 · 浅景深街景</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="cafe"><b>咖啡馆生活感</b><span>窗边柔光 · 放松坐姿</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="outdoor"><b>户外自然光</b><span>林荫道 · 微风动态</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="home"><b>居家随拍</b><span>沙发旁 · 慵懒生活气息</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="mirror"><b>对镜自拍</b><span>全身镜前 · 买家秀既视感</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="beach"><b>海边度假</b><span>海风衣摆 · 阳光通透</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="night"><b>夜景都市</b><span>霓虹光斑 · 氛围拉满</span></div>
+      <div class="pill" tabindex="0" role="button" data-style="retro"><b>复古胶片</b><span>老街建筑 · 故事感</span></div>
+    </div>
+      </div>
+      <div class="frame" id="resultFrame">
+        <span class="tag">换装效果</span>
+        <div class="ph" id="resultPh">选好商品、上传模特图后<br>点下方「开始换装」<br><span class="muted">效果图会显示在这里，和原图并排对比</span></div>
+        <img class="photo hidden" id="tryonImg" alt="换装效果图">
+      </div>
+    </div>
+    <input type="file" id="modelFile" accept="image/*" class="hidden">
+    <div style="text-align:center">
+      <button class="btn" id="tryonBtn" disabled>开始换装</button>
+      <span class="muted" id="tryonStatus" style="margin-left:12px"></span>
+    </div>
+    <div id="tryonOut" class="hidden" style="text-align:center">
+      <a class="btn ghost" id="dlBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none">打开原图（右键/长按保存）</a>
+      <p class="muted" style="margin-top:8px">效果图链接 24 小时内有效，看中就及时保存。</p>
+    </div>
+  </div>
+
+  <div class="notice">接下来是给要带货的朋友准备的——文案、视频脚本都在下面。<br>只想给自己挑件衣服的话，试穿到这里就够了，不用再往下看。</div>
+
+  <div class="card">
+    <h2><span class="step">3</span>围绕这张照片，写介绍文案</h2>
+    <p class="muted">先选要发的平台，按各平台的规矩和说法出稿（都过广告法与平台规则）；先看图讲上身效果，文案里不出现价格。</p>
+    <div class="row">
+      <div>
+        <label>发布平台</label>
+        <select id="platformWenan">
+          <option value="xiaohongshu" selected>小红书（图文笔记）</option>
+          <option value="xiaohongshu-video">小红书（视频口播）</option>
+          <option value="douyin">抖音（口播）</option>
+          <option value="kuaishou">快手（口播）</option>
+          <option value="shipinhao">视频号（口播）</option>
+          <option value="tongyong">通用（口播）</option>
+        </select>
+      </div>
+      <div>
+        <label>商品卖点（选好商品后按标题自动填，可改）</label>
+        <input type="text" id="points" placeholder="选好商品后自动填入标题里的卖点，发布前扫一眼，有错随手改">
+      </div>
+    </div>
+    <button class="btn" id="copyBtn" disabled>生成文案</button>
+    <span class="muted" id="copyStatus" style="margin-left:12px"></span>
+    <div class="resultbox hidden" id="copyOut"></div>
+    <button class="btn ghost hidden" id="copyCopy">复制文案</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>再出视频脚本</h2>
+    <div class="row">
+      <div>
+        <label>目标时长</label>
+        <select id="duration">
+          <option value="15秒" selected>15 秒</option>
+          <option value="30秒">30 秒</option>
+          <option value="50秒">50 秒</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="scriptBtn" disabled>生成视频脚本</button>
+    <span class="muted" id="scriptStatus" style="margin-left:12px"></span>
+    <div class="resultbox hidden" id="scriptOut"></div>
+    <button class="btn ghost hidden" id="scriptCopy">复制脚本</button>
+  </div>
+
+  <div class="card">
+    <h2>附：文案裂变</h2>
+    <p class="muted">有一条现成文案，想多要几个版本时用。</p>
+    <label>原文案</label>
+    <textarea id="spinSource" placeholder="把要裂变的文案粘贴到这里"></textarea>
+    <div class="row">
+      <div>
+        <label>裂变条数</label>
+        <select id="spinCount">
+          <option>3</option><option selected>6</option><option>8</option><option>10</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="spinBtn">开始裂变</button>
+    <span class="muted" id="spinStatus" style="margin-left:12px"></span>
+    <div class="resultbox hidden" id="spinOut"></div>
+    <button class="btn ghost hidden" id="spinCopy">复制裂变稿</button>
+  </div>
+
+<div class="card"><h2 style="font-size:17px;margin-bottom:2px">常见问题</h2><p style="margin-top:12px"><b>这个工具收费吗？</b></p><p class="hint">免费开放使用，每天每个访客有免费次数（AI 换装 3 次、文案与脚本生成 10 次），第二天自动恢复。</p><p style="margin-top:12px"><b>上传的模特照片会被保存吗？</b></p><p class="hint">不会保存你上传的照片。原图只在生成时在内存中转用，服务器不落盘；生成的效果图保存在云端，链接 24 小时内有效，过期后自动失效。</p><p style="margin-top:12px"><b>换装图里的人脸能保持一致吗？</b></p><p class="hint">生成时会逐项锁定脸型、发型、发色、肤色等特征，尽量保持同一个人；建议用正脸清晰、光线均匀、无遮挡的照片，效果最好。</p><p style="margin-top:12px"><b>生成的图和文案可以拿去带货吗？</b></p><p class="hint">可以。商品图来自淘宝联盟公开商品图，发布带货内容时请挂对应的联盟商品链接；模特图请使用本人或已获得授权的照片。</p></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个工具收费吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费开放使用，每天每个访客有免费次数（AI 换装 3 次、文案与脚本生成 10 次），第二天自动恢复。"}}, {"@type": "Question", "name": "上传的模特照片会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会保存你上传的照片。原图只在生成时在内存中转用，服务器不落盘；生成的效果图保存在云端，链接 24 小时内有效，过期后自动失效。"}}, {"@type": "Question", "name": "换装图里的人脸能保持一致吗？", "acceptedAnswer": {"@type": "Answer", "text": "生成时会逐项锁定脸型、发型、发色、肤色等特征，尽量保持同一个人；建议用正脸清晰、光线均匀、无遮挡的照片，效果最好。"}}, {"@type": "Question", "name": "生成的图和文案可以拿去带货吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。商品图来自淘宝联盟公开商品图，发布带货内容时请挂对应的联盟商品链接；模特图请使用本人或已获得授权的照片。"}}]}</script>
+  <p class="muted" style="text-align:center;margin:18px auto 0;max-width:760px">本站商品链接为淘宝联盟推广链接：你通过链接下单购买后，本站可能获得少量佣金，不会增加你的购买价格。</p>
+  <div class="card">
+    <h2>站长通道</h2>
+    <p class="muted">站长本人口令，填对后不限次数。</p>
+    <input type="password" id="adminCode" placeholder="站长口令（可留空）">
+  </div>
+
+  <p class="muted" style="text-align:center;margin-top:26px">AI 换装带货工坊 · 免费开放：换装 3 次/天、文案脚本 10 次/天（按 IP 计）· 模特照片仅用于本次生成、不保存 · 商品图来自淘宝推广素材</p>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var IMG_PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#1d1710"/><text x="300" y="400" fill="#b5a88f" font-size="30" text-anchor="middle">商品图加载失败</text></svg>');
+  var state = { item: null, modelData: '', tryonUrl: '', style: 'street', batch: 1, lastItems: null };
+  var adminEl = $('adminCode');
+  adminEl.value = localStorage.getItem('dh_admin') || '';
+  adminEl.addEventListener('change', function () { localStorage.setItem('dh_admin', adminEl.value.trim()); if (state.lastItems) renderGrid(state.lastItems); fillSelCard(); });
+  function admin() { return adminEl.value.trim(); }
+
+  async function post(path, body) {
+    if (admin()) body.admin = admin();
+    var resp;
+    try {
+      resp = await fetch('/daihuo/api' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    } catch (netErr) {
+      throw new Error('网络不稳或服务正忙，请再点一次试试');
+    }
+    var data = await resp.json().catch(function () { return {}; });
+    if (!resp.ok || !data.ok) throw new Error(data.error || ('请求失败 ' + resp.status));
+    return data;
+  }
+
+  // 流式生成：字逐个往外蹦，不用对着空白等
+  async function postStream(path, body, outEl) {
+    if (admin()) body.admin = admin();
+    body.stream = true;
+    var resp = await fetch('/daihuo/api' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!resp.ok || !resp.body) { var d0 = await resp.json().catch(function () { return {}; }); throw new Error(d0.error || ('请求失败 ' + resp.status)); }
+    var reader = resp.body.getReader();
+    var dec = new TextDecoder();
+    var buf = '', full = '', doneText = null, errMsg = null;
+    outEl.textContent = '';
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      buf += dec.decode(r.value, { stream: true });
+      var idx;
+      while ((idx = buf.indexOf('\n\n')) >= 0) {
+        var chunk = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        if (chunk.indexOf('data:') !== 0) continue;
+        var j; try { j = JSON.parse(chunk.slice(5)); } catch (e) { continue; }
+        if (j.t === 'tok') { full += j.s; outEl.textContent = full; }
+        else if (j.t === 'reset') { full = ''; outEl.textContent = ''; }
+        else if (j.t === 'done') { doneText = j.text; }
+        else if (j.t === 'err') { errMsg = j.error; }
+      }
+    }
+    if (errMsg) throw new Error(errMsg);
+    if (doneText != null) { outEl.textContent = doneText; return { ok: true, text: doneText }; }
+    return { ok: true, text: full };
+  }
+
+  // 第 1 步：搜索
+  var TAGS = ['羽绒服女', '长款羽绒服', '毛呢大衣', '费尔岛毛衣', '美拉德穿搭', '小香风外套', '羊羔毛外套', '新中式棉服', '羊毛针织衫', '针织连衣裙', '毛衣裙', '皮草外套', '加厚卫衣女', '半身裙', '针织开衫', '阔腿裤女'];
+  var hotWords = TAGS.slice();
+  var RELATED = [['大衣', ['双面呢大衣', '牛角扣大衣', '呢子大衣', '毛呢外套']], ['羽绒', ['长款羽绒服', '轻薄羽绒服', '羽绒马甲']], ['毛衣', ['羊毛针织衫', '费尔岛毛衣', '高领毛衣', '毛衣裙']], ['针织', ['针织开衫', '针织连衣裙', '针织打底衫']], ['连衣裙', ['针织连衣裙', '毛衣裙', '法式连衣裙', '碎花连衣裙']], ['卫衣', ['加厚卫衣', '连帽卫衣', '卫衣裙']], ['裤', ['阔腿裤', '直筒裤', '加绒打底裤', '牛仔裤']], ['裙', ['半身裙', '毛衣裙', '针织连衣裙']], ['靴', ['短靴', '雪地靴', '长筒靴', '马丁靴']], ['外套', ['小香风外套', '羊羔毛外套', '西装外套', '皮草外套']], ['棉服', ['新中式棉服', '面包服', '棉衣外套']], ['风衣', ['风衣', '卡其色风衣']], ['衬衫', ['衬衫', '法式衬衫']], ['打底', ['打底衫', '加绒打底裤', '高领打底衫']]];
+  var hist = [];
+  try { hist = JSON.parse(localStorage.getItem('daihuo_kw_hist_v1') || '[]'); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
+  function saveHist() { try { localStorage.setItem('daihuo_kw_hist_v1', JSON.stringify(hist.slice(0, 12))); } catch (e) {} }
+  function noteHist(q) {
+    q = String(q || '').trim(); if (q.length < 2) return;
+    hist = [q].concat(hist.filter(function (x) { return x !== q; })).slice(0, 12);
+    saveHist(); renderChips();
+  }
+  function noteTitle(title) {
+    RELATED.forEach(function (pair) { if (title.indexOf(pair[0]) >= 0) noteHist(pair[1][0]); });
+  }
+  function personalWords() {
+    var out = [];
+    function push(w) { if (w && out.indexOf(w) < 0 && out.length < 8) out.push(w); }
+    hist.forEach(function (q) { RELATED.forEach(function (pair) { if (q.indexOf(pair[0]) >= 0) pair[1].forEach(push); }); });
+    hist.forEach(push);
+    return out;
+  }
+  function chipHtml(t) { return '<span class="chip">' + t + '</span>'; }
+  function renderChips() {
+    var mine = personalWords();
+    $('chipsMineWrap').classList.toggle('hidden', !mine.length);
+    $('chipsMine').innerHTML = mine.map(chipHtml).join('');
+    $('chips').innerHTML = hotWords.map(chipHtml).join('');
+  }
+  renderChips();
+  [['chipsMine'], ['chips']].forEach(function (id) {
+    $(id[0]).addEventListener('click', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('chip')) { $('q').value = e.target.textContent; doSearch(); }
+    });
+  });
+  post('/tbk/hotwords', {}).then(function (data) {
+    if (data && data.words && data.words.length) { hotWords = data.words; renderChips(); }
+  }).catch(function () {});
+  async function doSearch() {
+    state.batch = 1;
+    await fetchBatch(true);
+  }
+  async function fetchBatch(first) {
+    var q = $('q').value.trim();
+    var st = $('searchStatus'), btn = $('searchBtn');
+    if (q.length < 2) { st.innerHTML = '<span class="err">先输入关键词</span>'; return; }
+    btn.disabled = true; $('moreBtn').disabled = true;
+    st.textContent = first ? '搜索中…' : '正在换一批…';
+    try {
+      var data = await post('/tbk/search', { q: q, batch: state.batch });
+      if (!data.items.length) {
+        if (first) { renderGrid([]); $('moreRow').classList.add('hidden'); st.textContent = '没搜到符合口径的商品，换个关键词试试。'; }
+        else { state.batch -= 1; st.textContent = '没有更多了，换个关键词试试。'; }
+        return;
+      }
+      state.lastItems = data.items;
+      if (first) noteHist(q);
+      renderGrid(data.items);
+      $('moreRow').classList.remove('hidden');
+      st.textContent = '第 ' + state.batch + ' 批 · 共 ' + data.items.length + ' 件' + (data.hot_count ? '，其中 ' + data.hot_count + ' 件真爆款（同品类销量领跑，已置顶）' : '') + '，点一张卡片选中它。不满意就点下方换一批。';
+      if (!first) $('grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { st.innerHTML = '<span class="err">' + e.message + '</span>'; if (!first) state.batch -= 1; }
+    finally { btn.disabled = false; $('moreBtn').disabled = false; }
+  }
+  $('moreBtn').addEventListener('click', function () { state.batch += 1; fetchBatch(false); });
+  $('searchBtn').addEventListener('click', doSearch);
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(); });
+
+  var SELL_DICT = ['白鸭绒', '鹅绒', '鸭绒', '羊毛', '羊绒', '桑蚕丝', '真丝', '纯棉', '全棉', '针织', '双面呢', '摇粒绒', '灯芯绒', '天鹅绒', '雪纺', '牛仔布', '皮草', '羊羔毛', '加绒', '加厚', '过膝', '长款', '短款', '连帽', '高领', '半高领', '圆领', 'V领', '一字领', '翻领', '西装领', '娃娃领', '立领', '宽松', '修身', '直筒', '阔腿', '高腰', '收腰', '显瘦', '百搭', '通勤', '小香风', '法式', '复古', '新中式', '国风', '慵懒风', '防风', '保暖', '轻盈', '透气', '不起球', '双面穿', '大口袋', '插肩袖', '落肩袖', '泡泡袖', '喇叭袖', '九分', '七分', '开叉', '系带', '珍珠扣'];
+  var lastAutoPoints = '';
+  function parsePoints(title) {
+    var hits = [];
+    var m = String(title || '').match(/\d{1,3}\s*%\s*(白鸭绒|白鹅绒|鹅绒|鸭绒|羊毛|羊绒|桑蚕丝|真丝|聚酯纤维|锦纶|腈纶|粘纤|氨纶|纯棉|棉)/g) || [];
+    m.forEach(function (x) { var v = x.replace(/\s/g, ''); if (hits.indexOf(v) < 0) hits.push(v); });
+    SELL_DICT.forEach(function (w) { if (title.indexOf(w) >= 0 && hits.indexOf(w) < 0) hits.push(w); });
+    return hits.slice(0, 8).join('、');
+  }
+  function prefillPoints(it) {
+    var el = $('points');
+    if (!el) return;
+    var cur = el.value.trim();
+    if (cur && cur !== lastAutoPoints) return;
+    var p = parsePoints(it.title || '');
+    lastAutoPoints = p;
+    el.value = p;
+  }
+
+  function fillSelCard() {
+    var it = state.item;
+    if (!it) return;
+    $('selThumb').src = it.pict_url;
+    $('selTitle').textContent = it.title;
+    var chips = [];
+    if (it.final_price) chips.push('到手价 ¥' + it.final_price);
+    if (it.sales) chips.push('已售 ' + it.sales);
+    $('selChips').innerHTML = chips.map(function (c) { return '<span class="chip" style="cursor:default;color:#e8c476;border-color:#c9a24d">' + c + '</span>'; }).join('');
+    $('selCard').classList.remove('hidden');
+  }
+
+  function renderGrid(items) {
+    var g = $('grid');
+    g.innerHTML = '';
+    items.forEach(function (it, idx) {
+      var d = document.createElement('div');
+      d.className = 'item';
+      var price = it.final_price ? '¥' + it.final_price : '';
+      var reserve = it.reserve_price && it.final_price && it.reserve_price > it.final_price ? '<s>¥' + it.reserve_price + '</s>' : '';
+      var sales = it.sales ? ' · 已售 ' + it.sales : '';
+      var comm = '';
+      d.innerHTML = (it.hot ? '<span class="badge">真爆款</span>' : '') +
+        '<img loading="lazy" src="' + it.pict_url + '" alt="' + esc(it.title) + '" onerror="this.onerror=null;this.src=IMG_PH">' +
+        '<div class="info"><div class="t">' + it.title.replace(/</g, '') + '</div>' +
+        '<div class="p">' + price + reserve + '</div>' +
+        '<div class="s">' + (it.shop_title || '') + sales + comm + '</div>' +
+        (it.click_url ? '<a href="' + it.click_url + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">去淘宝看这件</a>' : '') + '</div>';
+      d.addEventListener('click', function () {
+        Array.prototype.forEach.call(g.children, function (c) { c.classList.remove('sel'); });
+        d.classList.add('sel');
+        state.item = it;
+        noteTitle(it.title);
+        fillSelCard();
+        prefillPoints(it);
+        updateTryonBtn();
+      });
+      g.appendChild(d);
+    });
+  }
+
+  // 风格胶囊
+  Array.prototype.forEach.call(document.querySelectorAll('#stylePills .pill'), function (p) {
+    p.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('#stylePills .pill'), function (x) { x.classList.remove('sel'); });
+      p.classList.add('sel');
+      state.style = p.getAttribute('data-style');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#stylePills .pill'), function (p) {
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } });
+  });
+
+  // 第 2 步：模特图 + 换装
+  $('modelFrame').addEventListener('click', function () { $('modelFile').click(); });
+  $('modelFile').addEventListener('change', function () { if (this.files && this.files[0]) loadModel(this.files[0]); });
+  var mf = $('modelFrame');
+  mf.addEventListener('dragover', function (e) { e.preventDefault(); mf.style.borderColor = '#e8c476'; });
+  mf.addEventListener('dragleave', function () { mf.style.borderColor = ''; });
+  mf.addEventListener('drop', function (e) { e.preventDefault(); mf.style.borderColor = ''; var df = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (df && df.type.indexOf('image/') === 0) loadModel(df); });
+  document.addEventListener('paste', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++) { if (items[i].type && items[i].type.indexOf('image/') === 0) { var pf = items[i].getAsFile(); if (pf) loadModel(pf); break; } }
+  });
+  function loadModel(f) {
+    var img = new Image();
+    img.onload = function () {
+      var max = 1280, w = img.width, h = img.height;
+      var scale = Math.min(1, max / Math.max(w, h));
+      var cv = document.createElement('canvas');
+      cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      state.modelData = cv.toDataURL('image/jpeg', 0.85);
+      $('modelPreview').src = state.modelData;
+      $('modelPreview').classList.remove('hidden');
+      $('modelPh').classList.add('hidden');
+      URL.revokeObjectURL(img.src);
+      updateTryonBtn();
+    };
+    img.src = URL.createObjectURL(f);
+  }
+  function updateTryonBtn() { $('tryonBtn').disabled = !(state.item && state.modelData); }
+
+  $('tryonBtn').addEventListener('click', async function () {
+    var btn = this, st = $('tryonStatus');
+    btn.disabled = true; st.textContent = '换装中，约半分钟…';
+    try {
+      var data = await post('/tryon', { modelImage: state.modelData, imageUrl: state.item.pict_url, style: state.style });
+      state.tryonUrl = data.url;
+      $('tryonImg').src = data.url;
+      $('tryonImg').classList.remove('hidden');
+      $('resultPh').classList.add('hidden');
+      $('dlBtn').href = data.url;
+      $('tryonOut').classList.remove('hidden');
+      $('copyBtn').disabled = false; $('scriptBtn').disabled = false;
+      st.textContent = data.left != null ? ('完成。今天还剩 ' + data.left + ' 次免费换装。') : '完成。';
+    } catch (e) { st.innerHTML = '<span class="err">' + e.message + '</span>'; }
+    finally { btn.disabled = false; }
+  });
+
+  // 第 3 步：文案（不带价格）
+  $('copyBtn').addEventListener('click', async function () {
+    var btn = this, st = $('copyStatus');
+    btn.disabled = true; st.textContent = '看图写文案中…';
+    try {
+      $('copyOut').textContent = '';
+      $('copyOut').classList.remove('hidden');
+      var data = await postStream('/generate', {
+        flow: 'fashion', mode: 'wenan', platform: $('platformWenan').value, category: '女装',
+        product: state.item.title, points: $('points').value, modelImage: state.tryonUrl,
+      }, $('copyOut'));
+      $('copyCopy').classList.remove('hidden');
+      st.textContent = '完成。';
+    } catch (e) { st.innerHTML = '<span class="err">' + e.message + '</span>'; }
+    finally { btn.disabled = false; }
+  });
+
+  // 第 4 步：脚本
+  $('scriptBtn').addEventListener('click', async function () {
+    var btn = this, st = $('scriptStatus');
+    btn.disabled = true; st.textContent = '出脚本中…';
+    try {
+      $('scriptOut').textContent = '';
+      $('scriptOut').classList.remove('hidden');
+      var data = await postStream('/generate', {
+        flow: 'fashion', mode: 'script', scriptType: '图生视频提示词', duration: $('duration').value, category: '女装',
+        product: state.item.title, modelImage: state.tryonUrl,
+      }, $('scriptOut'));
+      $('scriptCopy').classList.remove('hidden');
+      st.textContent = '完成。';
+    } catch (e) { st.innerHTML = '<span class="err">' + e.message + '</span>'; }
+    finally { btn.disabled = false; }
+  });
+
+  // 裂变
+  $('spinBtn').addEventListener('click', async function () {
+    var btn = this, st = $('spinStatus');
+    var src = $('spinSource').value.trim();
+    if (src.length < 10) { st.innerHTML = '<span class="err">先粘贴原文案（至少 10 个字）</span>'; return; }
+    btn.disabled = true; st.textContent = '裂变中…';
+    try {
+      $('spinOut').textContent = '';
+      $('spinOut').classList.remove('hidden');
+      var data = await postStream('/generate', { flow: 'fashion', mode: 'spin', source: src, count: parseInt($('spinCount').value, 10) || 6, dims: { hook: true, structure: true } }, $('spinOut'));
+      $('spinCopy').classList.remove('hidden');
+      st.textContent = '完成。';
+    } catch (e) { st.innerHTML = '<span class="err">' + e.message + '</span>'; }
+    finally { btn.disabled = false; }
+  });
+
+  function bindCopy(btnId, boxId, stId) {
+    $(btnId).addEventListener('click', async function () {
+      try { await navigator.clipboard.writeText($(boxId).textContent); $(stId).textContent = '已复制'; }
+      catch (e) { $(stId).textContent = '复制失败，长按手动复制'; }
+    });
+  }
+  bindCopy('copyCopy', 'copyOut', 'copyStatus');
+  bindCopy('scriptCopy', 'scriptOut', 'scriptStatus');
+  bindCopy('spinCopy', 'spinOut', 'spinStatus');
+</script>
+</body>
+</html>

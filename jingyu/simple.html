@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜语 · 一键出提示词（小白版）</title>
+<meta name="description" content="输入一个小故事，确认主角与场景，自动生成每段 30 秒、可直接投给视频模型的完整提示词。">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D42VZR6VMX');
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><span class="logo-mark"></span>镜语<small>JINGYU</small></a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="app.html">高级工作台</a>
+      <a href="javascript:void(0)" data-activate>开通</a>
+    </div>
+    <span class="pill" id="status-pill">试用剩余 3 次</span>
+  </div>
+</nav>
+
+<main class="wrap" style="padding:44px 24px 120px;max-width:960px">
+
+  <header style="margin-bottom:34px">
+    <span class="tag">小白模式 · 三步出活</span>
+    <h1 style="font-size:clamp(26px,3vw,36px);margin:16px 0 10px">讲一个故事，<br>拿到<em style="font-style:normal;color:var(--accent-2)">能直接开拍</em>的提示词。</h1>
+    <p style="color:var(--muted);font-size:15px;max-width:560px">不用学任何格式。你只负责讲故事和做确认，主角、场景、分段、禁项、续接，全部自动生成。每段 30 秒，改哪段就点哪段。</p>
+  </header>
+
+  <section id="step1" class="s-step">
+    <div class="s-step-head"><i>1</i><div><b>讲你的故事</b><span>一句话也行，三五行更好。写清楚「谁、在哪里、发生了什么」就够。</span></div></div>
+    <textarea id="story" rows="6" placeholder="例：深夜，女孩回到外婆留下的老屋整理遗物。她在抽屉里发现一沓信，最上面一封写着她的名字。她拆开信，只看了一行就停住了……"></textarea>
+    <div id="ex-list" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-start">下一步：确认主角与场景 →</button>
+      <span class="hint" style="margin-top:0">故事不会上传，只在你浏览器里处理。</span>
+    </div>
+  </section>
+
+  <section id="step2" class="s-step" style="display:none">
+    <div class="s-step-head"><i>2</i><div><b>确认主角与场景</b><span>已经按你的故事自动填好。觉得不对就直接改，生成完还能再回来改。</span></div></div>
+
+    <div class="fgroup">
+      <div class="frow">
+        <div><label class="fl">短片标题（可选）</label><input id="c-title" placeholder="我的短片"></div>
+        <div><label class="fl">画幅</label>
+          <select id="c-aspect"><option value="16:9">16:9 横屏（通用）</option><option value="9:16">9:16 竖屏（抖音 / 快手）</option><option value="2.39:1">2.39:1 宽银幕（电影感）</option></select>
+        </div>
+      </div>
+      <div><label class="fl">画面风格</label>
+        <select id="c-style">
+          <option value="period">年代写实（老屋、小镇、旧时光）</option>
+          <option value="urban">现代都市（写字楼、街头、地铁）</option>
+          <option value="suspense">冷调悬疑（低照度、阴影多）</option>
+          <option value="warm">温暖治愈（柔光、暖色）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fgroup">
+      <h4 style="font-size:13px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px">主角（识别结果，可直接改）</h4>
+      <div class="frow"><div><label class="fl">主角 A · 外貌 / 年龄 / 服装</label><textarea class="ta-xs" id="c-a-desc" rows="2"></textarea></div>
+      <div><label class="fl">主角 A · 位置</label><input id="c-a-pos"></div></div>
+      <div class="frow"><div><label class="fl">主角 B · 外貌 / 年龄 / 服装（没有就留空）</label><textarea class="ta-xs" id="c-b-desc" rows="2"></textarea></div>
+      <div><label class="fl">主角 B · 位置</label><input id="c-b-pos"></div></div>
+    </div>
+
+    <div class="fgroup">
+      <h4 style="font-size:13px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px">场景</h4>
+      <div><label class="fl">场景描述（时间 + 地点）</label><textarea class="ta-xs" id="c-scene" rows="2"></textarea></div>
+      <div class="frow" style="margin-top:10px">
+        <div><label class="fl">固定物件（让每一镜的背景对得上）</label><input id="c-props"></div>
+        <div><label class="fl">灯光</label><input id="c-light"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-generate">生成提示词（每段 30 秒）</button>
+      <button class="btn btn-ghost btn-sm" id="btn-regen2">按故事重新提取</button>
+    </div>
+  </section>
+
+  <section id="step3" class="s-step" style="display:none">
+    <div class="s-step-head"><i>3</i><div><b>分段提示词 · 每段约 30 秒</b><span>每段整段复制给视频模型。觉得哪段的情节不对，直接改「本段情节」文本，提示词会跟着变。</span></div></div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" id="btn-replan">按故事重新分段</button>
+      <span class="hint" style="margin-top:0">段与段自动续接上一段尾帧，不用你管。</span>
+    </div>
+    <div id="seg-list"></div>
+  </section>
+
+  <section id="step4" class="s-step" style="display:none">
+    <div class="s-step-head"><i>4</i><div><b>完整步骤 · 从参考图到成片</b><span>这就是你的拍摄说明书：先出哪 3 张图、每段按什么顺序投、投完怎么剪。跟着做就行。</span></div></div>
+    <div class="outbox"><pre id="out-steps"></pre></div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btn-pack">下载完整交付包（.md）</button>
+      <button class="btn btn-ghost" id="btn-copyall">复制全部</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="logo" style="font-size:16px"><span class="logo-mark"></span>镜语<small>JINGYU</small></div>
+    <div>© 2026 镜语　|　<a href="simple.html">小白版</a>　·　<a href="app.html">高级工作台</a>　·　<a href="javascript:void(0)" data-activate>开通</a></div>
+  </div>
+</footer>
+
+<script src="assets/license.js?v=20261113i"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/vendor/qrcode.min.js"></script>
+<script src="assets/ui.js?v=20261113h"></script>
+<script src="assets/simple.js?v=20261124a"></script>
+</body>
+</html>

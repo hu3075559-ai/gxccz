@@ -1,0 +1,120 @@
+/* 转写纪要 — 样式（与 gxccz 工具站深色风格一致） */
+:root{
+  --bg:#0d1016; --bg2:#12161f; --panel:#161b26; --panel2:#1b2130;
+  --line:#2a3245; --line2:#39415a;
+  --tx:#e8ecf4; --tx2:#9aa5bd; --tx3:#67718c;
+  --acc:#f0b429; --acc2:#ffd166; --acc-bg:rgba(240,180,41,.12);
+  --red:#e5484d; --green:#46a758; --blue:#5b9bd5;
+  --ok:#3ddc97;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 顶栏 */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font-weight:700;font-size:17px;letter-spacing:1px}
+.logo b{color:var(--acc)}
+nav.top a.n{color:var(--tx2);font-size:14px}
+nav.top a.n:hover{color:var(--tx)}
+nav.top .sp{flex:1}
+.tag{font-size:12px;padding:2px 9px;border-radius:20px;border:1px solid var(--line2);color:var(--tx2)}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn-primary{background:var(--acc);border-color:var(--acc);color:#141414;font-weight:600}
+.btn-primary:hover{background:var(--acc2);color:#141414}
+.btn-sm{padding:5px 12px;font-size:13px;border-radius:7px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Hero */
+.hero{padding:84px 0 64px;text-align:center}
+.hero h1{font-size:44px;font-weight:800;letter-spacing:1px;line-height:1.25}
+.hero h1 b{color:var(--acc)}
+.hero .sub{color:var(--tx2);font-size:17px;max-width:680px;margin:18px auto 0}
+.hero .cta{margin-top:34px;display:flex;gap:14px;justify-content:center}
+
+/* 分区 */
+section{padding:64px 0}
+section h2{font-size:28px;font-weight:700;text-align:center}
+section .cap{color:var(--tx3);text-align:center;margin-top:8px;font-size:14px}
+.hint{font-size:12.5px;color:var(--tx3);margin-top:6px}
+
+/* 工作台 */
+.desk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:820px;margin:0 auto}
+.drop{border:2px dashed var(--line2);border-radius:14px;padding:38px 20px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--acc-bg)}
+.drop .big{font-size:17px;font-weight:600}
+.drop .small{color:var(--tx3);font-size:13px;margin-top:6px}
+.filecard{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:14px;flex-wrap:wrap}
+.filecard .fname{font-weight:600;word-break:break-all}
+.filecard .fmeta{color:var(--tx3);font-size:12.5px}
+.quotabar{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;font-size:13.5px;color:var(--tx2);margin:14px 0}
+.startrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* 进度 */
+.jobzone{margin-top:18px}
+.barwrap{height:8px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.barwrap .bar{height:100%;background:var(--acc);width:0;transition:width .3s}
+.barwrap.indet .bar{animation:indet 1.2s ease-in-out infinite}
+@keyframes indet{0%{transform:translateX(-30%)}100%{transform:translateX(130%)}}
+.jobstatus{font-size:13.5px;color:var(--tx2);margin-top:8px}
+
+/* 结果 */
+.tcard{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.tcard .rtitle{font-size:17px;margin-bottom:8px}
+.tcard .sum{color:var(--tx);font-size:14.5px}
+.tcard h5{font-size:13px;color:var(--acc2);margin:16px 0 8px}
+.rlist{list-style:none}
+.rlist li{font-size:14px;color:var(--tx2);padding:4px 0 4px 18px;position:relative}
+.rlist li::before{content:"·";position:absolute;left:4px;color:var(--acc)}
+.rlist .dim{color:var(--tx3);font-size:12.5px}
+.rlist.tl li b{color:var(--acc2);font-weight:600;margin-right:4px}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+details.trans summary{cursor:pointer;font-size:14.5px;font-weight:600}
+details.trans pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.8 inherit;color:var(--tx2);margin-top:12px;max-height:480px;overflow:auto}
+
+/* 交付三步 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.step .no{font-size:13px;color:var(--acc);font-weight:700}
+.step h3{margin:8px 0 8px;font-size:17px}
+.step p{color:var(--tx2);font-size:14px}
+
+/* 定价 */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;max-width:900px;margin-left:auto;margin-right:auto}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;position:relative}
+.price.feat{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--acc);color:#141414;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px}
+.price h3{text-align:center;font-size:16px;color:var(--tx2)}
+.amt{text-align:center;font-size:38px;font-weight:800;margin:10px 0 16px}
+.amt small{font-size:13px;color:var(--tx3);font-weight:400}
+.price ul{list-style:none;margin-bottom:20px}
+.price li{font-size:14px;color:var(--tx2);padding:5px 0 5px 22px;position:relative}
+.price li::before{content:"✓";position:absolute;left:2px;color:var(--ok)}
+
+/* FAQ */
+.faq{max-width:760px;margin:32px auto 0}
+.faq-item{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px;background:var(--panel)}
+.faq-item h4{font-size:15px;margin-bottom:6px}
+.faq-item p{color:var(--tx2);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--tx3);font-size:13px;text-align:center}
+
+/* 弹窗 & toast */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:28px;width:min(420px,92vw)}
+.modal h3{font-size:18px;margin-bottom:6px}
+.modal p{color:var(--tx2);font-size:13.5px;margin-bottom:16px}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--acc);color:var(--acc2);padding:10px 22px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:760px){
+  .hero h1{font-size:30px}
+  .steps,.prices{grid-template-columns:1fr}
+}

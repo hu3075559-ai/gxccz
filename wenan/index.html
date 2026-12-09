@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视频文案批量提取（免费本地工具）· gxccz.com</title>
+<meta name="description" content="免费的本地批量视频转文案工具：把整个文件夹的视频一次转成文字，SenseVoice 中文识别准，不限时长，文件不上传，支持 mp4/mkv/mov/mp3 等格式，断点续跑。">
+<link rel="canonical" href="https://gxccz.com/wenan/">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#0e1116; color:#e8eaf0; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:56px 20px 40px; }
+  .wrap { max-width:760px; width:100%; }
+  h1 { font-size:26px; font-weight:700; letter-spacing:1px; text-align:center; }
+  .sub { color:#9aa3b5; margin-top:10px; font-size:14px; text-align:center; line-height:1.7; }
+  h2 { font-size:19px; color:#f0c96a; margin:38px 0 14px; }
+  p, li { font-size:14.5px; line-height:1.85; color:#b9c0cf; }
+  ul { padding-left:20px; }
+  li b { color:#e8eaf0; }
+  .dl { text-align:center; margin:34px 0 6px; }
+  .dl a { display:inline-block; background:#f0c96a; color:#171207; font-size:16px; font-weight:700; text-decoration:none; padding:14px 42px; border-radius:999px; }
+  .dl a:hover { background:#ffd97a; }
+  .dl .note { margin-top:12px; font-size:12.5px; color:#5d6577; }
+  .steps { background:#171c26; border:1px solid #262e40; border-radius:14px; padding:22px 26px; }
+  .steps li { margin:6px 0; }
+  .alt { background:#171c26; border:1px solid #4a3f22; border-radius:14px; padding:22px 26px; margin-top:38px; }
+  .alt h2 { margin-top:0; }
+  .alt .go { display:inline-block; margin-top:12px; font-size:13px; color:#f0c96a; border:1px solid #4a3f22; padding:6px 14px; border-radius:999px; text-decoration:none; }
+  .stmt { margin-top:38px; }
+  .stmt li { font-size:13px; color:#8b93a5; }
+  footer { margin-top:auto; padding-top:48px; color:#5d6577; font-size:12px; text-align:center; }
+  footer a { color:#5d6577; }
+  .back { display:inline-block; margin-bottom:22px; font-size:13px; color:#9aa3b5; text-decoration:none; }
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-D42VZR6VMX");
+</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 返回工具导航</a>
+  <h1>视频文案批量提取</h1>
+  <p class="sub">免费的本地小工具：把一批视频放进一个文件夹，双击一下，<br>自动逐个把里面的口播转成文字文案。</p>
+
+  <div class="dl">
+    <a href="/wenan/wenan-tool.zip" download>免费下载（Windows 版）</a>
+    <p class="note">下载后解压，先看包里的「使用说明」，再双击安装。</p>
+  </div>
+
+  <h2>为什么用它</h2>
+  <ul>
+    <li><b>批量处理</b>：文件夹里放多少个视频就转多少个，一个失败不中断整批，最后有汇总。</li>
+    <li><b>完全免费</b>：不限时长、不限数量，没有试用额度这一说。</li>
+    <li><b>中文识别准</b>：用 FunASR / SenseVoice 识别引擎，普通话口播又准又快，还带标点。</li>
+    <li><b>格式齐全</b>：mp4、mkv、mov、avi、webm，以及 mp3、wav、m4a、flac、aac 音频都能处理。</li>
+    <li><b>断点续跑</b>：已经提取过的自动跳过，中途关掉、第二天再放新视频进去，只处理没处理过的。</li>
+    <li><b>文件不上传</b>：全程在自己电脑上跑，模型下载完之后断网也能用，视频和文案都不出你的电脑。</li>
+  </ul>
+
+  <h2>安装只要三步（只装一次）</h2>
+  <div class="steps">
+    <ol style="padding-left:20px;">
+      <li><b>装 Python 3.12</b>：电脑上没有 Python 时才需要。注意 3.13 太新暂不支持，请装 3.12（可与 3.13 共存，互不影响）；已经有 3.10–3.12 的跳过这步。</li>
+      <li><b>双击「安装.bat」</b>：等它自己装完（会下载约 500MB 程序包，视网速约 5–20 分钟，只装这一次）。</li>
+      <li><b>放视频、双击「开始提取.bat」</b>：视频放进 input 文件夹，双击后等它跑完，文案在 output 文件夹里（同名 .txt，带时间轴时还有 .srt 字幕）。</li>
+    </ol>
+  </div>
+
+  <h2>常见问题</h2>
+  <ul>
+    <li><b>第一次提取特别慢？</b>正常。第一次会先下载识别模型（约 1GB），之后每次都是直接开始。</li>
+    <li><b>某个视频提取出来是空的？</b>那个文件大概率没有口播（纯音乐、音量太小或全程没人说话），没有人声就提不出文字，不是工具坏了。</li>
+    <li><b>窗口报错怎么办？</b>工具包里带了一个「修复.bat」，遇到环境类报错先双击它修复，再重新提取；还不行就截图发客服邮箱。</li>
+  </ul>
+
+  <div class="alt">
+    <h2>不想装软件？用在线版</h2>
+    <p>嫌装 Python 麻烦、或者只偶尔转一两个文件，可以用本站的在线版「转写纪要」：浏览器里上传录音/视频，自动转写并生成 AI 纪要（摘要、结论、待办一页看清），按分钟收费，免费试用 5 分钟。</p>
+    <a class="go" href="/zhuanxie/">打开转写纪要（在线版）→</a>
+  </div>
+
+  <div class="stmt">
+    <h2>使用声明</h2>
+    <ul>
+      <li>本工具免费提供。识别结果由开源语音识别模型在本地生成，准确率受音频质量、口音、语速、背景噪音等因素影响，结果仅供参考，请自行校对后使用。</li>
+      <li>本工具全程在本机运行，不上传、不收集使用者的音视频文件与识别结果。</li>
+      <li>本工具基于 FunASR / SenseVoice、PyTorch、FFmpeg 等开源项目构建，相关权利归各自权利方所有，遵循其开源许可。</li>
+      <li>请勿将本工具用于侵犯他人著作权、隐私权等合法权益的用途；因使用本工具产生的一切后果，由使用者自行承担。</li>
+      <li>本工具按「现状」提供，站方不对使用过程中可能产生的数据损失等问题承担责任。下载并使用本工具，即视为已阅读并同意本声明。</li>
+      <li>使用问题与建议，可通过页脚的站长 QQ 或客服邮箱反馈。</li>
+    </ul>
+  </div>
+
+<style>.faqx{width:min(1120px,92%);margin:28px auto 8px;padding:20px 22px;border:1px solid rgba(201,162,75,.35);border-radius:12px}.faqx h2{font-size:19px;margin:0 0 10px}.faqx h3{font-size:15px;margin:14px 0 4px}.faqx p{font-size:14px;line-height:1.75;opacity:.85;margin:0}</style><section class="faqx"><h2>常见问题</h2><h3>这个工具是做什么的？</h3><p>批量提取短视频的口播文案，把视频里的语音转成文字，适合做对标分析和文案学习。</p><h3>怎么使用？</h3><p>下载工具包到电脑上运行，按页面说明粘贴视频链接即可批量提取。</p><h3>收费吗？</h3><p>免费下载使用。</p><h3>提取的文案可以商用吗？</h3><p>提取结果请仅用于学习和对标分析，发布时请遵守平台规则与版权要求，不要直接搬运他人原创文案。</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个工具是做什么的？", "acceptedAnswer": {"@type": "Answer", "text": "批量提取短视频的口播文案，把视频里的语音转成文字，适合做对标分析和文案学习。"}}, {"@type": "Question", "name": "怎么使用？", "acceptedAnswer": {"@type": "Answer", "text": "下载工具包到电脑上运行，按页面说明粘贴视频链接即可批量提取。"}}, {"@type": "Question", "name": "收费吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费下载使用。"}}, {"@type": "Question", "name": "提取的文案可以商用吗？", "acceptedAnswer": {"@type": "Answer", "text": "提取结果请仅用于学习和对标分析，发布时请遵守平台规则与版权要求，不要直接搬运他人原创文案。"}}]}</script>
+  <footer>© 2026 gxccz.com · 站长QQ：65363885 · 联系邮箱 <a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a> · <a href="/privacy/">隐私与条款</a></footer>
+</div>
+</body>
+</html>

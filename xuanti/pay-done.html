@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>支付完成 · 爆款选题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap" style="max-width:520px;padding-top:80px;text-align:center">
+  <h1 style="font-size:24px;margin-bottom:10px">支付完成</h1>
+  <p style="color:var(--tx2);font-size:14px;margin-bottom:24px" id="st">正在确认支付结果…</p>
+  <div class="desk" style="padding:24px;text-align:left">
+    <div id="done" style="display:none">
+      <h4 style="font-size:16px;color:var(--ok);margin-bottom:10px">✓ 已自动开通</h4>
+      <p style="font-size:14px;color:var(--tx2)" id="info">—</p>
+      <a class="btn btn-primary btn-block" href="/xuanti/" style="margin-top:16px;text-align:center">开始使用</a>
+    </div>
+  </div>
+  <p style="margin-top:20px"><a href="/xuanti/">← 返回爆款选题</a></p>
+</div>
+<script src="assets/license.js?v=20261113i"></script>
+<script>
+var $ = function (s) { return document.querySelector(s); };
+var orderId = new URLSearchParams(location.search).get('out_trade_no') || new URLSearchParams(location.search).get('order');
+if (!orderId) { $('#st').textContent = '未找到订单号，请回到网站重试或联系客服。'; }
+else {
+  var timer = setInterval(function () {
+    fetch('/api/order/' + orderId).then(function (r) { return r.json(); }).then(function (o) {
+      if (o.status === 'paid') {
+        clearInterval(timer);
+        $('#st').textContent = '已确认到账，正在开通…';
+        XTLicense.activate(o.key).then(function (r) {
+          if (r.ok) {
+            $('#st').textContent = '已确认到账';
+            $('#info').textContent = r.license.tierName + (r.license.lifetime ? ' · 终身有效' : ' · 有效期至 ' + r.license.expireAt.slice(0, 10));
+            $('#done').style.display = '';
+          } else {
+            $('#st').textContent = '付款已成功，但自动开通异常，请回到首页刷新；仍未开通请联系客服。';
+          }
+        });
+      } else if (o.status === 'expired' || o.status === 'failed') {
+        clearInterval(timer);
+        $('#st').textContent = '订单异常（' + o.status + '），如已付款请联系客服处理。';
+      }
+    }).catch(function () {});
+  }, 2500);
+}
+</script>
+</body>
+</html>

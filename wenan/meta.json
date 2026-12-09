@@ -1,0 +1,47 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "wenan",
+  "name": "视频文案批量提取",
+  "url": "https://gxccz.com/wenan/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "视频文案提取/批量转文案/本地转写/SenseVoice/视频转文字"
+  },
+  "title": "视频文案批量提取（免费本地工具）· gxccz.com",
+  "description": "免费的本地批量视频转文案工具：把整个文件夹的视频一次转成文字，SenseVoice 中文识别准，不限时长，文件不上传，支持 mp4/mkv/mov/mp3 等格式，断点续跑。",
+  "h1": "",
+  "faq": [
+    {
+      "q": "这个工具是做什么的？",
+      "a": "批量提取短视频的口播文案，把视频里的语音转成文字，适合做对标分析和文案学习。"
+    },
+    {
+      "q": "怎么使用？",
+      "a": "下载工具包到电脑上运行，按页面说明粘贴视频链接即可批量提取。"
+    },
+    {
+      "q": "收费吗？",
+      "a": "免费下载使用。"
+    },
+    {
+      "q": "提取的文案可以商用吗？",
+      "a": "提取结果请仅用于学习和对标分析，发布时请遵守平台规则与版权要求，不要直接搬运他人原创文案。"
+    }
+  ],
+  "schema_type": "FAQPage",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/wenan",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "",
+    "description": "",
+    "url": ""
+  }
+}

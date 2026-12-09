@@ -1,0 +1,30 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "jingyu",
+  "name": "镜语·AI 长视频提示词",
+  "url": "https://gxccz.com/jingyu/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "AI长视频提示词/分镜大纲/六段式提示词/视频提示词工作台"
+  },
+  "title": "镜语 · AI 长视频提示词工作台",
+  "description": "把一句话剧情，拆成能直接抽卡的分镜大纲与六段式视频提示词。为 AI 影视长视频创作者准备的结构化提示词工作台。",
+  "h1": "",
+  "faq": [],
+  "schema_type": "",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/jingyu",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "",
+    "description": "",
+    "url": ""
+  }
+}

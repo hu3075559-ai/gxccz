@@ -1,0 +1,132 @@
+/* 简历优化 — 样式（与爆款选题/镜语同一深色体系） */
+:root{
+  --bg:#0d1016; --bg2:#12161f; --panel:#161b26; --panel2:#1b2130;
+  --line:#2a3245; --line2:#39415a;
+  --tx:#e8ecf4; --tx2:#9aa5bd; --tx3:#67718c;
+  --acc:#f0b429; --acc2:#ffd166; --acc-bg:rgba(240,180,41,.12);
+  --red:#e5484d; --green:#46a758; --blue:#5b9bd5;
+  --ok:#3ddc97;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 顶栏 */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font-weight:700;font-size:17px;letter-spacing:1px}
+.logo b{color:var(--acc)}
+nav.top a.n{color:var(--tx2);font-size:14px}
+nav.top a.n:hover{color:var(--tx)}
+nav.top .sp{flex:1}
+.tag{background:var(--panel2);border:1px solid var(--line);color:var(--tx2);border-radius:999px;padding:3px 12px;font-size:12.5px;white-space:nowrap}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn-primary{background:var(--acc);border-color:var(--acc);color:#141414;font-weight:600}
+.btn-primary:hover{background:var(--acc2);color:#141414}
+.btn-sm{padding:5px 12px;font-size:13px;border-radius:7px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--tx3);font-size:13px}
+
+/* Hero */
+.hero{padding:84px 0 56px;text-align:center}
+.hero h1{font-size:44px;font-weight:800;letter-spacing:1px;line-height:1.25}
+.hero h1 b{color:var(--acc)}
+.hero .sub{color:var(--tx2);font-size:17px;max-width:700px;margin:18px auto 0}
+.formula{display:flex;align-items:center;justify-content:center;gap:10px;margin:30px auto 0;flex-wrap:wrap}
+.formula .fx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:15px}
+.formula .fx.hl{border-color:var(--acc);color:var(--acc);background:var(--acc-bg)}
+.formula .op{color:var(--tx3)}
+
+/* 分区 */
+section{padding:56px 0}
+section h2{font-size:28px;font-weight:700;text-align:center}
+section .cap{color:var(--tx3);text-align:center;margin-top:8px;font-size:14px}
+
+/* 工作台 */
+.desk{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pane{padding:24px}
+label{display:block;font-size:13px;color:var(--tx2);margin-bottom:6px}
+textarea,input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:12px 14px;font-size:14.5px;font-family:inherit;line-height:1.7;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--acc)}
+textarea{min-height:220px}
+.frow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.frow>div{flex:1;min-width:220px}
+.tool-foot{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.tool-foot .sp{flex:1}
+
+/* 结果：问题清单 */
+.sumcard{background:var(--acc-bg);border:1px solid var(--acc);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.sumcard b{color:var(--acc);font-size:13px;letter-spacing:1px}
+.sumcard p{font-size:15.5px;margin-top:2px}
+ol.issues{list-style:none;counter-reset:iss}
+ol.issues li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.issue-head{margin-bottom:6px}
+.echip{display:inline-block;background:var(--panel2);border:1px solid var(--line2);color:var(--acc2);border-radius:999px;padding:1px 10px;font-size:12px}
+.issue-problem{font-size:15px}
+.issue-dir{color:var(--tx2);font-size:14px;margin-top:6px}
+.issue-dir span{color:var(--ok);border:1px solid var(--ok);border-radius:6px;padding:0 6px;font-size:12px;margin-right:8px}
+.paywall{background:var(--panel);border:1px dashed var(--line2);border-radius:12px;padding:20px;text-align:center;color:var(--tx2);margin-top:6px}
+.paywall b{color:var(--tx)}
+
+/* 结果：改写稿（A4 简历纸） */
+.resume-sheet{background:#fdfdfa;color:#1c2330;border-radius:6px;padding:40px 44px;margin-top:14px;box-shadow:0 8px 32px rgba(0,0,0,.45);font-family:"Songti SC","SimSun",serif}
+.resume-sheet .rs-sec{margin-bottom:20px}
+.resume-sheet .rs-sec:last-child{margin-bottom:0}
+.resume-sheet h3{font-size:16.5px;border-bottom:2px solid #1c2330;padding-bottom:5px;margin-bottom:10px;letter-spacing:2px}
+.resume-sheet p{font-size:14px;line-height:1.75;margin-bottom:4px}
+.resume-sheet p.rs-li{padding-left:16px;text-indent:-12px}
+.resume-sheet p.rs-li::before{content:"· "}
+.notes-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:14px;color:var(--tx2);font-size:13.5px}
+.notes-box b{color:var(--tx)}
+
+/* 定价 */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:920px;margin:34px auto 0}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px;text-align:center}
+.price.hot{border-color:var(--acc);background:linear-gradient(180deg,var(--acc-bg),var(--panel) 55%)}
+.price h3{font-size:17px}
+.price .amt{font-size:36px;font-weight:800;margin:10px 0 2px}
+.price .amt small{font-size:14px;color:var(--tx2);font-weight:400}
+.price ul{list-style:none;color:var(--tx2);font-size:13.5px;margin:14px 0 20px;text-align:left}
+.price ul li{padding:4px 0 4px 20px;position:relative}
+.price ul li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
+.badge{display:inline-block;background:var(--acc);color:#141414;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+
+/* FAQ */
+.faq{max-width:820px;margin:30px auto 0}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.faq-item h4{font-size:15px;margin-bottom:4px}
+.faq-item p{color:var(--tx2);font-size:14px}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--tx3);font-size:13.5px;text-align:center;line-height:2}
+
+/* 支付弹窗 */
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(5,7,11,.72);z-index:100;align-items:flex-start;justify-content:center;padding:6vh 16px}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:26px;width:100%;max-width:420px}
+.modal h3{font-size:17px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line2);color:var(--tx);border-radius:10px;padding:10px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .hero{padding:56px 0 40px}
+  .hero h1{font-size:32px}
+  .resume-sheet{padding:26px 20px}
+}
+
+/* 打印：只输出改写稿简历纸 */
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #print-area, #print-area *{visibility:visible}
+  #print-area{position:absolute;left:0;top:0;width:100%}
+  .resume-sheet{box-shadow:none;border-radius:0;padding:10px 6px;color:#000}
+  .resume-sheet h3{border-color:#000}
+}

@@ -1,0 +1,30 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "xuanti",
+  "name": "爆款选题",
+  "url": "https://gxccz.com/xuanti/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "爆款选题/选题矩阵/标题扫描器/短视频选题/标题元素"
+  },
+  "title": "爆款选题 · 短视频选题矩阵与标题扫描器",
+  "description": "爆款选题：短视频选题矩阵与标题元素扫描器。按人群 × 场景 × 母题批量生成选题，扫描标题的爆款元素、风险词与开头钩子，给出可直接改的标题。支持抖音、快手、小红书、视频号。",
+  "h1": "",
+  "faq": [],
+  "schema_type": "",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/xuanti",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "爆款选题 · 短视频选题矩阵与标题扫描器",
+    "description": "把爆款公式跑成工具：选题矩阵批量出题，元素扫描器逐项拆解你的标题。",
+    "url": "https://gxccz.com/xuanti/"
+  }
+}

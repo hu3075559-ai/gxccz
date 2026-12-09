@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台 · 镜语</title>
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D42VZR6VMX');
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><span class="logo-mark"></span>镜语<small>JINGYU</small></a>
+    <div class="nav-links">
+      <a href="index.html#method">方法</a>
+      <a href="index.html#pricing">价格</a>
+      <a href="javascript:void(0)" data-activate>开通</a>
+    </div>
+    <span id="status-pill" class="pill">试用中</span>
+  </div>
+</nav>
+
+<div class="app-shell">
+  <!-- ============ 左：表单 ============ -->
+  <div class="form-col">
+    <div class="topbar">
+      <button class="btn btn-ghost btn-sm" id="btn-demo">载入示例</button>
+      <button class="btn btn-ghost btn-sm" id="btn-clear">清空</button>
+      <span class="pill" id="sum-pill">0 镜 / 0s</span>
+    </div>
+
+    <div class="group-bar-wrap">
+      <div class="fgroup-head" style="margin-bottom:8px"><h4>组（每组约 30 秒）</h4></div>
+      <div id="group-bar" class="group-bar"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" data-pack="md" style="flex:1">导出交付包 .md</button>
+        <button class="btn btn-ghost btn-sm" data-pack="csv" style="flex:1">分镜表 .csv</button>
+      </div>
+      <p class="hint">交付包含：项目设定 / 角色 / 场景 / 分镜总表 / 每组的续接块 + 视频提示词 + 大纲 + 参考图提示词 + 抽卡记录 / 拍前自检清单。</p>
+    </div>
+
+    <div class="fgroup">
+      <div class="fgroup-head"><h4>项目</h4></div>
+      <div class="frow">
+        <div><label class="fl">标题</label><input id="p-title" placeholder="第一场 · 修表铺"></div>
+        <div><label class="fl">画幅</label>
+          <select id="p-aspect">
+            <option value="16:9">16:9 横屏</option>
+            <option value="9:16">9:16 竖屏</option>
+            <option value="2.39:1">2.39:1 宽银幕</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div><label class="fl">帧率</label><input id="p-fps" value="60"></div>
+        <div><label class="fl">年代 / 世界</label><input id="p-era" placeholder="虚构欧洲王国，约1700年"></div>
+      </div>
+      <div style="margin-bottom:10px"><label class="fl">美术风格</label><input id="p-look" placeholder="17世纪末写实历史美术"></div>
+      <div style="margin-bottom:10px"><label class="fl">质感 / 摄影参考</label><input id="p-grade" placeholder="8K IMAX，超写实，禁3D渲染、游戏引擎和CG质感。摄影：卢贝兹基×迪金斯"></div>
+      <div><label class="fl">禁用风格</label><input id="p-banstyle" placeholder="洛可可装饰、白粉假发与现代物品"></div>
+    </div>
+
+    <div class="fgroup">
+      <div class="fgroup-head"><h4>角色</h4><button class="btn btn-ghost btn-sm" id="btn-addchar">+ 角色</button></div>
+      <div id="char-list"></div>
+    </div>
+
+    <div class="fgroup">
+      <div class="fgroup-head"><h4>场景</h4></div>
+      <div style="margin-bottom:10px"><label class="fl">场景描述</label><textarea id="p-scenedesc" rows="2" placeholder="夜里十一点，南方小城的修表铺，卷帘门只拉到一半，雨声很密。"></textarea></div>
+      <div><label class="fl">关键物品 / 固定参照物（用顿号分隔）</label><input id="p-sceneprops" placeholder="玻璃柜台、挂钟、木凳、搪瓷杯、半落的卷帘门"></div>
+      <div style="margin-top:10px"><label class="fl">灯光</label><textarea id="p-light" rows="2" placeholder="以柜台上一盏白炽台灯为唯一主光，冷调雨光从卷帘门缝斜切进来。禁额外电影补光、反光板与柔光箱。"></textarea></div>
+      <div class="frow-3" style="margin-top:10px">
+        <div><label class="fl">主色 60%</label><input id="p-c1" placeholder="暗茶木与灰绿墙皮"></div>
+        <div><label class="fl">辅色 30%</label><input id="p-c2" placeholder="白衬衣"></div>
+        <div><label class="fl">点缀 10%</label><input id="p-c3" placeholder="表盘金与台灯暖黄"></div>
+      </div>
+      <div style="margin-top:10px"><label class="fl">整组保留的声音</label><textarea id="p-soundkeep" class="ta-xs" rows="2" placeholder="雨声、挂钟走针、卷帘门铁皮震动、衣料摩擦"></textarea></div>
+      <div style="margin-top:10px"><label class="fl">整组禁止的声音</label><textarea id="p-soundban" class="ta-xs" rows="2" placeholder="背景音乐、氛围音乐、鼓点、持续嗡鸣与额外戏剧音效"></textarea></div>
+      <div style="margin-top:10px"><label class="fl">情绪 / 表演主线</label><textarea id="p-mood" class="ta-xs" rows="2" placeholder="父亲始终没有抬头；女儿三次想走，三次停住。情绪只往前走一步，不到和解。"></textarea></div>
+      <div style="margin-top:10px"><label class="fl">人物与位置连续性</label><textarea id="p-pos" class="ta-xs" rows="2" placeholder="父亲全组在柜台内侧，面向店门；女儿在柜台外侧，面向父亲。反打方向连续。"></textarea></div>
+      <div style="margin-top:10px"><label class="fl">表演连续性</label><textarea id="p-act" class="ta-xs" rows="2" placeholder="从「装作没事」走到「不想再装」，不增加争执、拥抱与哭泣。"></textarea></div>
+      <div style="margin-top:10px"><label class="fl">道具连续性</label><textarea id="p-prop" class="ta-xs" rows="2" placeholder="桌上一只拆开的机械表，零件始终同一数量与位置；搪瓷杯只被端起一次。"></textarea></div>
+    </div>
+
+    <div class="fgroup">
+      <div class="fgroup-head"><h4>续接上一组</h4>
+        <label style="font-size:12px;color:var(--muted);letter-spacing:.04em"><input type="checkbox" id="c-on" style="width:auto;margin-right:6px;vertical-align:middle">启用</label>
+        <label style="font-size:12px;color:var(--muted);letter-spacing:.04em;margin-left:12px"><input type="checkbox" id="p-bridge" checked style="width:auto;margin-right:6px;vertical-align:middle">组末 0.5s 续接镜头</label>
+      </div>
+      <div style="margin-bottom:10px"><label class="fl">上一组尾帧的空间</label><input id="c-frame" placeholder="A站在门边石阶，机位在小路右侧，身后是木栅栏"></div>
+      <div style="margin-bottom:10px"><label class="fl">上一组尾帧的动作</label><input id="c-action" placeholder="她右手拿着信，手停在折口上"></div>
+      <div><label class="fl">上一组尾帧的光线</label><input id="c-light" placeholder="左侧窗内暖光，整体冷蓝夜光"></div>
+      <p class="hint">启用后，续接五条规则会自动写进本组提示词最前面；组末还会自动追加一个 0.5 秒的空间快照镜，供下一组起幅对位。长视频能不能连起来，全看这一步。</p>
+    </div>
+
+    <div class="fgroup">
+      <div class="fgroup-head"><h4>镜头</h4><button class="btn btn-ghost btn-sm" id="btn-addshot">+ 镜头</button></div>
+      <div id="preset-bar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+      <div id="shot-list"></div>
+      <p class="hint">单组建议 25–35 秒。动作戏 1–2 秒一镜，情绪戏可以 5–8 秒一镜到底。</p>
+    </div>
+  </div>
+
+  <!-- ============ 右：预览 ============ -->
+  <div class="preview-col">
+    <div class="tabs">
+      <button class="tab on" data-tab="prompt">视频提示词</button>
+      <button class="tab" data-tab="outline">分镜大纲</button>
+      <button class="tab" data-tab="ref">参考图提示词</button>
+      <button class="tab" data-tab="library">提示词库</button>
+      <button class="tab" data-tab="meta">给 AI 的指令</button>
+    </div>
+
+    <div id="pane-prompt">
+      <div class="out-tools">
+        <button class="btn btn-ghost btn-sm" data-copy="prompt">复制</button>
+        <button class="btn btn-ghost btn-sm" data-dl="prompt">下载 .txt</button>
+      </div>
+      <div class="outbox" id="out-prompt"></div>
+    </div>
+
+    <div id="pane-outline" style="display:none">
+      <div class="out-tools">
+        <button class="btn btn-ghost btn-sm" data-copy="outline">复制</button>
+        <button class="btn btn-ghost btn-sm" data-dl="outline">下载 .txt</button>
+      </div>
+      <div class="outbox" id="out-outline"></div>
+    </div>
+
+    <div id="pane-ref" style="display:none">
+      <p class="hint" style="margin-bottom:14px">三张参考图缺一不可：角色图定人、场景图定空间、位置图定关系。这里出的是英文提示词，直接粘到 GPT Image / 即梦 / MJ。</p>
+      <div class="out-tools">
+        <button class="btn btn-ghost btn-sm" data-copy="ref">复制</button>
+        <button class="btn btn-ghost btn-sm" data-dl="ref">下载 .txt</button>
+      </div>
+      <div class="outbox" id="out-ref"></div>
+    </div>
+
+    <div id="pane-library" style="display:none">
+      <div id="lib-list"></div>
+    </div>
+
+    <div id="pane-meta" style="display:none">
+      <p class="hint" style="margin-bottom:14px">把你填的内容自动套进元提示词，整段复制给 GPT / Claude / 豆包，让它把剩下的活干完。</p>
+      <div class="out-tools">
+        <button class="btn btn-ghost btn-sm" data-copy="meta-outline">复制「生成分镜」指令</button>
+        <button class="btn btn-ghost btn-sm" data-copy="meta-prompt">复制「生成提示词」指令</button>
+      </div>
+      <div class="outbox" id="out-meta"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/license.js?v=20261113i"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/library.js?v=20261124a"></script>
+<script src="assets/vendor/qrcode.min.js"></script>
+<script src="assets/ui.js?v=20261113h"></script>
+<script src="assets/app.js?v=20261113b"></script>
+</body>
+</html>

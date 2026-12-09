@@ -1,0 +1,47 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "jianli",
+  "name": "简历优化",
+  "url": "https://gxccz.com/jianli/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "简历优化/AI简历诊断/STAR改写/简历精修/投递简历"
+  },
+  "title": "简历优化 · AI 诊断问题清单 + STAR 化精修改写",
+  "description": "简历优化：粘贴简历，AI 先免费给出一份具体的问题清单（量化成果、关键词匹配、STAR 结构逐条挑），开通后按目标岗位精修出可直接投递的完整改写稿，支持打印/存 PDF。",
+  "h1": "",
+  "faq": [
+    {
+      "q": "免费试用能看到什么？",
+      "a": "免费试用会给出一份问题清单，指出简历里的问题所在；付费后生成完整的改写稿。"
+    },
+    {
+      "q": "怎么收费？",
+      "a": "月卡 19 元含 10 次精修，年卡 99 元含 80 次，终身卡 199 元不限次数。"
+    },
+    {
+      "q": "优化后的简历是什么样？",
+      "a": "按目标岗位的关键词和表达习惯重写结构与措辞，保留你的真实经历，只改表达、不编造。"
+    },
+    {
+      "q": "一份简历优化要多久？",
+      "a": "提交后一般 1 分钟内出结果。"
+    }
+  ],
+  "schema_type": "FAQPage",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/jianli",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "简历优化 · AI 诊断 + 精修改写",
+    "description": "免费先看问题清单，再决定要不要精修：STAR 化、关键词对齐目标岗位，不虚构经历。",
+    "url": "https://gxccz.com/jianli/"
+  }
+}

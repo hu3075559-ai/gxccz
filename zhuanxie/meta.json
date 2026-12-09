@@ -1,0 +1,47 @@
+{
+  "_note": "本工具独立 SEO/GEO 配置。改这里再跑 scripts/build_tools_meta.py 同步页面 head；每工具一份，禁止全局模板套用。",
+  "slug": "zhuanxie",
+  "name": "转写纪要",
+  "url": "https://gxccz.com/zhuanxie/",
+  "ab_group": "",
+  "keywords": {
+    "primary": [],
+    "secondary": [],
+    "seed_theme": "录音转文字/会议纪要/AI转写/访谈转写/转写纪要"
+  },
+  "title": "转写纪要 · 录音转文字 + AI 会议纪要",
+  "description": "转写纪要：上传会议录音、访谈录音，自动转成文字并生成结构化会议纪要（摘要、结论、待办、时间轴）。支持 mp3/m4a/wav/ogg，免费试用 5 分钟，开通后按分钟计费、转写失败自动退回额度。",
+  "h1": "",
+  "faq": [
+    {
+      "q": "能转写多长的内容？",
+      "a": "免费试用 5 分钟；付费套餐按分钟计：月卡 600 分钟、年卡 4000 分钟、终身卡 12000 分钟。"
+    },
+    {
+      "q": "转写结果包含什么？",
+      "a": "两份：一份逐字全文转写，一份结构化纪要（议题、结论、待办事项）。"
+    },
+    {
+      "q": "支持哪些场景？",
+      "a": "会议录音、访谈、课程、播客等语音内容，上传音频或视频文件即可。"
+    },
+    {
+      "q": "转写准确率怎么样？",
+      "a": "普通话清晰录音效果最好；方言口音、多人同时说话会影响准确率，重要场合建议人工核对一遍。"
+    }
+  ],
+  "schema_type": "FAQPage",
+  "geo": {
+    "llms_line": "",
+    "cited_points": []
+  },
+  "source": {
+    "origin_path": "/opt/1panel/apps/openresty/openresty/www/sites/gxccz-com/zhuanxie",
+    "retrieved": "2026-12-09"
+  },
+  "og": {
+    "title": "转写纪要 · 录音转文字 + AI 会议纪要",
+    "description": "录音拖进来，文字和纪要出去：摘要、结论、待办事项、议题时间轴，一次到位。",
+    "url": "https://gxccz.com/zhuanxie/"
+  }
+}
