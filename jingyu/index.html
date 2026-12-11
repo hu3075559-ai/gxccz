@@ -6,7 +6,7 @@
 <title>镜语 · AI 长视频提示词工作台</title>
 <meta name="description" content="把一句话剧情，拆成能直接抽卡的分镜大纲与六段式视频提示词。为 AI 影视长视频创作者准备的结构化提示词工作台。">
 <link rel="canonical" href="https://gxccz.com/jingyu/">
-<link rel="stylesheet" href="assets/style.css?v=20261211a">
+<link rel="stylesheet" href="assets/style.css?v=20261211d">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
 <script>
@@ -47,6 +47,11 @@
         <a class="btn btn-ghost" href="app.html">高级工作台</a>
         <a class="btn btn-ghost" href="assets/sample-pack.md" download>下载示例交付包</a>
       </div>
+      <div class="hero-stats">
+        <div><b>40–80</b><span>组 / 一整集</span></div>
+        <div><b>9</b><span>格结构 / 每段提示词</span></div>
+        <div><b>3</b><span>次免费 / 不用注册</span></div>
+      </div>
       <div class="hero-note">小白版：讲一个故事，确认主角与场景，每段 30 秒的提示词自动出来 · 免注册 · 免安装 · 不用 API Key · 结果可直接粘贴到 Seedance / 即梦 / 可灵</div>
     </div>
 
@@ -77,10 +82,12 @@
 <section id="deliverable">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">交付物</span>
-      <h2>你买的是一个能直接开拍的文件</h2>
-      <p>你拿到的是一份点开就能用的 Markdown 交付包，不是课程入口。下面是真实示例工程（2 组 / 48 秒）里实际包含的东西，先看货再决定。</p>
-      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <div>
+        <span class="tag">交付物</span>
+        <h2>你买的是一个能直接开拍的文件</h2>
+      </div>
+      <p>点开就能用的 Markdown 交付包，不是课程入口。下面是真实示例工程（2 组 / 48 秒）里实际包含的东西，先看货再决定。</p>
+      <div class="sec-actions">
         <a class="btn btn-primary btn-sm" href="assets/sample-pack.md" download>下载完整示例 · sample-pack.md</a>
         <a class="btn btn-ghost btn-sm" href="simple.html">小白版一键生成</a>
         <a class="btn btn-ghost btn-sm" href="app.html">高级工作台</a>
@@ -136,12 +143,14 @@
   </div>
 </section>
 
-<section id="proof" style="padding-top:0">
+<section id="proof">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">眼见为实</span>
-      <h2>不用信我，看输入和输出</h2>
-      <p>左边是同一个剧情、直接问 AI 最常见的写法；右边是镜语引擎对同一场戏的输出片段。视频模型吃哪一套，不用我说。</p>
+      <div>
+        <span class="tag">眼见为实</span>
+        <h2>不用信我，看输入和输出</h2>
+      </div>
+      <p>左边是同一个剧情、直接问 AI 最常见的写法；右边是镜语对同一场戏的输出片段。视频模型吃哪一套，不用我说。</p>
     </div>
     <div class="grid-2">
       <div class="card">
@@ -183,12 +192,14 @@
   </div>
 </section>
 
-<section id="method" style="padding-top:0">
+<section id="method">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">怎么用</span>
-      <h2>三步，不是一键</h2>
-      <p>一键成片不存在。把机械的那部分交给工具倒是可行，而这部分恰好决定成败。</p>
+      <div>
+        <span class="tag">怎么用</span>
+        <h2>三步，不是一键</h2>
+      </div>
+      <p>一键成片不存在。能交给工具的是机械那部分，而这部分恰好决定成败。</p>
     </div>
     <div class="grid-3">
       <div class="card">
@@ -213,12 +224,14 @@
   </div>
 </section>
 
-<section id="anatomy" style="padding-top:0">
+<section id="anatomy">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">结构解剖</span>
-      <h2>一段好提示词，是九个格子的填空题</h2>
-      <p>模型不理解的词，全是噪音。每一格只回答一个问题，写满、写死、写具体。</p>
+      <div>
+        <span class="tag">结构解剖</span>
+        <h2>一段好提示词，是九个格子的填空题</h2>
+      </div>
+      <p>模型不理解的词全是噪音。每一格只回答一个问题，写满、写死、写具体。</p>
     </div>
     <div class="anatomy">
       <div class="anatomy-code">
@@ -251,20 +264,24 @@
 <section id="library">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">提示词库</span>
-      <h2>六个可以直接拿去用的元提示词</h2>
-      <p>整段复制给任意大模型，填空就能跑。核心的那张（六段式生成器）只有会员能看全文。</p>
+      <div>
+        <span class="tag">提示词库</span>
+        <h2>六个可以直接拿去用的元提示词</h2>
+      </div>
+      <p>整段复制给任意大模型，填空就能跑。核心那张（六段式生成器）只有会员能看全文。</p>
     </div>
     <div class="grid-3" id="tpl-grid"></div>
   </div>
 </section>
 
-<section id="compare" style="padding-top:0">
+<section id="compare">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">差异</span>
-      <h2>市面上的两种卖法</h2>
-      <p>同一条方法论的两种交付形态。课程适合想系统学的人；工具适合已经在做片、想省掉机械劳动的人。想清楚自己要哪种，再掏钱。</p>
+      <div>
+        <span class="tag">差异</span>
+        <h2>市面上的两种卖法</h2>
+      </div>
+      <p>同一条方法论的两种交付形态。课程适合想系统学的人，工具适合已经在做片、想省掉机械劳动的人。想清楚要哪种再掏钱。</p>
     </div>
     <div class="grid-2">
       <div class="card">
@@ -283,12 +300,14 @@
   </div>
 </section>
 
-<section id="pricing" style="padding-top:0">
+<section id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag">价格</span>
-      <h2>付费开通，解锁全部</h2>
-      <p>不做按次扣费，不绑账号。微信扫码支付，付完自动开通，本浏览器即可使用。</p>
+      <div>
+        <span class="tag">价格</span>
+        <h2>付费开通，解锁全部</h2>
+      </div>
+      <p>不按次扣费，不绑账号。微信扫码支付，付完自动开通，本浏览器就能用。</p>
     </div>
     <div class="price-grid">
       <div class="price">
@@ -332,9 +351,16 @@
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap-narrow">
-    <div class="sec-head"><span class="tag">FAQ</span><h2>几个实际问题</h2></div>
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="tag">FAQ</span>
+        <h2>几个实际问题</h2>
+      </div>
+      <p>没答到的，发邮件给客服，工作日 24 小时内回。</p>
+    </div>
+    <div class="faq-cols">
     <div class="faq-item">
       <h4>这和买一门课程有什么区别？</h4>
       <p>课程交付的是「为什么」，工具交付的是「成品文件」。课程教你格式和禁项怎么写，然后每一集你自己写几十组；工具把格式、禁项、连续性、续接内置，你只做创作判断。两者不冲突：已经上过课的人用工具省掉的，恰恰是最机械的那部分。</p>
@@ -371,6 +397,19 @@
       <h4>这套方法是谁的？</h4>
       <p>方法论整理自公开分享的 AI 长视频创作实践记录，本站做的是把它工程化：可填写的结构、可复用的模板、可导出的提示词。工具与模板为本站原创实现。</p>
     </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div>
+        <h3>先拿一份示例，再决定要不要开通</h3>
+        <p>示例交付包整份免费下载，完整功能免注册试 3 次。开通后 7 天内不满意，原路退款。</p>
+      </div>
+      <a class="btn btn-primary" href="simple.html">输入故事，直接出提示词 →</a>
+    </div>
   </div>
 </section>
 
@@ -378,7 +417,7 @@
   <div class="wrap foot-in">
     <div class="logo" style="font-size:16px"><span class="logo-mark"></span>镜语<small>JINGYU</small></div>
     <div class="foot-lines">
-      <div class="foot-line">镜语 · AI 长视频提示词工作台 · 工具化交付 · <a href="https://gxccz.com/">← 返回工具导航</a></div>
+      <div class="foot-line">镜语 · 故事分镜 + 六段式视频提示词 · 工具化交付 · <a href="https://gxccz.com/">← 返回工具导航</a></div>
       <div class="foot-line muted">客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（退款、换设备、恢复开通请发邮件） · <a href="https://gxccz.com/privacy/">隐私与条款</a></div>
     </div>
   </div>

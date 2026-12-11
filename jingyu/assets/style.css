@@ -230,3 +230,43 @@ label.fl{display:block;font-size:11.5px;color:var(--muted-2);margin-bottom:5px;l
   .foot-in{flex-direction:column;align-items:flex-start;gap:12px}
   .foot-lines{text-align:left}
 }
+
+
+/* ===== v3 版式对齐（2026-12-11）：容器统一 / 分区标题两栏 / FAQ 两列 / 结尾 CTA ===== */
+.wrap{max-width:1120px}
+section{padding:76px 0;border-top:1px solid rgba(43,38,34,.6)}
+header.hero{border-top:0;padding:84px 0 76px}
+.sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:end;margin-bottom:40px}
+.sec-head>div{min-width:0}
+.sec-head h2{margin:14px 0 0}
+.sec-head>p{color:var(--muted);font-size:14.5px;line-height:1.85;text-align:right;text-wrap:pretty;align-self:end;padding-bottom:3px}
+.sec-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-stats{display:flex;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.hero-stats>div{flex:1;padding:0 24px;border-left:1px solid var(--line)}
+.hero-stats>div:first-child{padding-left:0;border-left:0}
+.hero-stats b{display:block;font-family:var(--serif);font-size:26px;line-height:1.25;color:var(--accent-2);font-weight:600}
+.hero-stats span{font-size:12.5px;color:var(--muted-2)}
+.faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}
+.faq-cols .faq-item{margin:0}
+.final{padding:0 0 78px;border-top:0}
+.final-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(200,135,63,.12),rgba(200,135,63,.02) 62%,transparent);border:1px solid rgba(200,135,63,.3);border-radius:18px;padding:32px 34px}
+.final-card h3{font-size:21px;margin-bottom:7px}
+.final-card p{font-size:13.5px;color:var(--muted)}
+@media (max-width:980px){
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .sec-head>p{text-align:left;padding-bottom:0}
+  .sec-actions{margin-top:6px}
+  .faq-cols{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:16px 0}
+  .hero-stats>div{flex:1 1 30%;padding:0 16px}
+}
+@media (max-width:640px){
+  .hero-stats{border-top:0;padding-top:0;margin-top:26px}
+  .hero-stats>div{flex:1 1 100%;padding:12px 0;border-left:0;border-top:1px solid var(--line)}
+  .hero-stats>div:first-child{border-top:0;padding-top:0}
+  .final-card{padding:24px 20px}
+}
+
+/* H1 在 1120 容器左栏内两行排完，避免「词。」孤字掉行 */
+.hero h1{font-size:clamp(28px,3.2vw,43px);letter-spacing:0}
+@media (max-width:980px){.hero h1{font-size:clamp(26px,5.4vw,38px)}}
