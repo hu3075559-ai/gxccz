@@ -132,8 +132,8 @@ section{padding:74px 0}
 .faq-item p{font-size:14px;color:var(--muted)}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted-2);font-size:13px}
-.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted-2);font-size:13px;text-align:center}
+.foot-in{display:block}
 
 /* ---------- app ---------- */
 .app-shell{display:grid;grid-template-columns:minmax(360px,430px) 1fr;min-height:calc(100vh - 62px)}
@@ -227,8 +227,7 @@ label.fl{display:block;font-size:11.5px;color:var(--muted-2);margin-bottom:5px;l
 .foot-line.muted{color:var(--muted-2)}
 @media (max-width:720px){
   .nav-back{padding-right:12px;font-size:13px}
-  .foot-in{flex-direction:column;align-items:flex-start;gap:12px}
-  .foot-lines{text-align:left}
+  .foot-in{display:block}
 }
 
 
