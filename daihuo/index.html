@@ -86,18 +86,116 @@
   .err { color: #e88a7a; }
   .hidden { display: none; }
   .notice { margin-top: 22px; background: linear-gradient(180deg, #e8c476, #c9a24d); color: #241a08; border-radius: 14px; padding: 16px 22px; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.75; }
+
+/* ===== v2 外壳（2026-12-11 与爆款选题同版）===== */
+nav.top{position:sticky;top:0;z-index:60;background:rgba(20,16,12,.86);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid #3a2f22}
+nav.top .navin{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:62px}
+nav.top .lg{font-weight:700;font-size:17px;letter-spacing:1px;color:#ece5d8;white-space:nowrap;flex:none;text-decoration:none}
+nav.top .lg b{color:#e8c476}
+nav.top a.nl{color:#b5a88f;font-size:14px;text-decoration:none;white-space:nowrap;transition:color .18s}
+nav.top a.nl:hover{color:#ece5d8}
+nav.top a.nav-back{padding-right:16px;border-right:1px solid #3a2f22}
+nav.top .sp{flex:1}
+nav.top .nbtn{background:linear-gradient(180deg,#e8c476,#c9a24d);color:#241a08;border-radius:9px;padding:8px 16px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+.hero{position:relative;text-align:center;padding:78px 0 54px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-180px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(232,196,118,.16),transparent 72%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 55% at 50% 22%,#000,transparent 78%);mask-image:radial-gradient(70% 55% at 50% 22%,#000,transparent 78%)}
+.hero .hin{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#e8c476;border:1px solid rgba(232,196,118,.35);background:rgba(232,196,118,.1);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+.hero h1{font-size:50px;font-weight:800;letter-spacing:-.5px;line-height:1.22;text-wrap:balance}
+.hero h1 b{background:linear-gradient(180deg,#f7e3b6 8%,#e8c476 62%,#c9a24d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#b5a88f;font-size:17px;line-height:1.85;max-width:700px;margin:20px auto 0}
+.hero .cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero .cta .b1{background:linear-gradient(180deg,#e8c476,#c9a24d);color:#241a08;border-radius:12px;padding:13px 28px;font-size:15px;font-weight:700;text-decoration:none}
+.hero .cta .b2{background:transparent;color:#ece5d8;border:1px solid #4d3f2c;border-radius:12px;padding:13px 24px;font-size:15px;text-decoration:none}
+.hero-stats{display:flex;justify-content:center;margin:40px auto 0;max-width:760px;border-top:1px solid #3a2f22;padding-top:24px}
+.hero-stats>div{flex:1;padding:0 18px;border-right:1px solid #3a2f22;text-align:center}
+.hero-stats>div:last-child{border-right:none}
+.hero-stats b{display:block;font-size:30px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#ece5d8}
+.hero-stats b::after{content:"";display:block;width:22px;height:2px;background:#e8c476;margin:8px auto 0;border-radius:2px;opacity:.8}
+.hero-stats span{display:block;font-size:12.5px;color:#8a7a62;margin-top:9px;line-height:1.5}
+
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin:44px 0 22px}
+.sec-kicker{display:block;font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:#e8c476;margin-bottom:10px;font-weight:600}
+.sec-h2{font-size:30px;font-weight:750;letter-spacing:-.3px;line-height:1.3;color:#ece5d8;text-wrap:balance}
+.sec-desc{color:#8a7a62;font-size:14px;line-height:1.85;text-align:right;padding-bottom:4px;text-wrap:pretty}
+
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.faq-item{background:linear-gradient(180deg,#221b13 0%,#1a150f 100%);border:1px solid #3a2f22;border-radius:14px;padding:22px 24px;transition:border-color .2s,transform .2s}
+.faq-item:hover{border-color:rgba(232,196,118,.35);transform:translateY(-1px)}
+.faq-item h4{font-size:15.5px;margin-bottom:9px;line-height:1.55;color:#ece5d8}
+.faq-item p{color:#b5a88f;font-size:14px;line-height:1.9}
+
+.final{padding:6px 0 40px}
+.final-card{display:flex;align-items:center;justify-content:space-between;gap:28px;background:linear-gradient(120deg,rgba(232,196,118,.12),rgba(232,196,118,.03) 55%,transparent);border:1px solid rgba(232,196,118,.3);border-radius:18px;padding:32px 36px;flex-wrap:wrap}
+.final-card h3{font-size:22px;font-weight:750;line-height:1.4;color:#ece5d8}
+.final-card p{color:#b5a88f;font-size:14px;margin-top:7px}
+.final-card a{background:linear-gradient(180deg,#e8c476,#c9a24d);color:#241a08;border-radius:12px;padding:13px 26px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+footer{border-top:1px solid #3a2f22;padding:30px 20px 38px;color:#8a7a62;font-size:13px;text-align:center}
+.foot-line{line-height:2}
+.foot-line.muted{color:#7a6c57}
+.foot-line a{color:#e8c476;text-decoration:none}
+.foot-line a:hover{color:#f7e3b6}
+
+@media (max-width:900px){
+  .sec-head{grid-template-columns:1fr;gap:10px;align-items:start}
+  .sec-desc{text-align:left;padding-bottom:0}
+  .faq{grid-template-columns:1fr}
+  .hero h1{font-size:38px}
+}
+@media (max-width:760px){
+  .hero{padding:56px 0 40px}
+  .hero h1{font-size:30px}
+  .hero .sub{font-size:15.5px}
+  .hero-stats{flex-direction:column;gap:18px;border-top:none;padding-top:0}
+  .hero-stats>div{border-right:none;border-top:1px solid #3a2f22;padding-top:18px}
+  .hero-stats>div:first-child{border-top:none;padding-top:0}
+  .final-card{padding:26px 22px}
+  .final-card h3{font-size:19px}
+  nav.top .navin{gap:14px;height:56px}
+  nav.top a.nl.hide-m{display:none}
+  nav.top .lg{font-size:16px}
+  nav.top .nbtn{padding:7px 12px;font-size:12.5px}
+  nav.top a.nav-back{padding-right:10px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
+<nav class="top">
+  <div class="navin">
+    <a class="nl nav-back" href="https://gxccz.com/">← 返回工具导航</a>
+    <a class="lg" href="https://gxccz.com/daihuo/">AI 换装<b>带货</b></a>
+    <a class="nl hide-m" href="#step1">选款</a>
+    <a class="nl hide-m" href="#step2">换装</a>
+    <a class="nl hide-m" href="#step3">文案</a>
+    <a class="nl hide-m" href="#faq">常见问题</a>
+    <span class="sp"></span>
+    <a class="nbtn" href="#step1">开始换装</a>
+  </div>
+</nav>
 <div class="wrap">
-  <header>
-    <h1>AI 换装带货工坊</h1>
-    <p>搜女装 → 传模特图换装出片 → 生成文案 → 出视频脚本 · 免费开放，每日限次</p>
-  </header>
+  <div class="hero">
+    <div class="hin">
+      <span class="eyebrow">女装带货 · 免费开放</span>
+      <h1>搜一件女装，<br>换到<b>你的模特</b>身上</h1>
+      <p class="sub">挑一件热卖款，传一张模特图，AI 换装出街拍效果图；再顺着这张图写带货文案、出视频脚本。四步都在这一页，不用来回跳。</p>
+      <div class="cta">
+        <a class="b1" href="#step1">开始换装 →</a>
+        <a class="b2" href="#step2">看怎么用</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4</b><span>步 / 选款到脚本</span></div>
+        <div><b>3</b><span>次 / 每天免费换装</span></div>
+        <div><b>10</b><span>次 / 每天文案与脚本</span></div>
+      </div>
+    </div>
+  </div>
 
-  <div class="card">
+  <div class="card" id="step1">
     <h2><span class="step">1</span>搜一件女装</h2>
-    <p class="muted">只挑正在热卖的爆款好货 · 点任意一件，立刻换装上身<br>不用挑花眼：热卖榜上有的，才配让你试穿</p>
+    <p class="muted">只列热卖榜上的款。点一件，就直接换到你上传的模特身上。</p>
     <div class="row">
       <div style="flex:3"><label>关键词</label><input type="text" id="q" placeholder="如：法式连衣裙 / 羊毛针织衫 / 羽绒服"></div>
       <div style="flex:1"><label>&nbsp;</label><button class="btn" id="searchBtn" style="margin-top:0;width:100%">搜索</button></div>
@@ -112,7 +210,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="step2">
     <h2><span class="step">2</span>上传模特图，AI 换装</h2>
     <p class="muted">请上传本人或已获授权的模特照片。照片只用于本次生成，原图不保存；效果图链接 24 小时内有效。换装每天免费 3 次。</p>
     <div id="selCard" class="selcard hidden">
@@ -160,8 +258,8 @@
 
   <div class="notice">接下来是给要带货的朋友准备的——文案、视频脚本都在下面。<br>只想给自己挑件衣服的话，试穿到这里就够了，不用再往下看。</div>
 
-  <div class="card">
-    <h2><span class="step">3</span>围绕这张照片，写介绍文案</h2>
+  <div class="card" id="step3">
+    <h2><span class="step">3</span>拿着这张图，写带货文案</h2>
     <p class="muted">先选要发的平台，按各平台的规矩和说法出稿（都过广告法与平台规则）；先看图讲上身效果，文案里不出现价格。</p>
     <div class="row">
       <div>
@@ -186,8 +284,8 @@
     <button class="btn ghost hidden" id="copyCopy">复制文案</button>
   </div>
 
-  <div class="card">
-    <h2><span class="step">4</span>再出视频脚本</h2>
+  <div class="card" id="step4">
+    <h2><span class="step">4</span>最后出视频脚本</h2>
     <div class="row">
       <div>
         <label>目标时长</label>
@@ -223,7 +321,34 @@
     <button class="btn ghost hidden" id="spinCopy">复制裂变稿</button>
   </div>
 
-<div class="card"><h2 style="font-size:17px;margin-bottom:2px">常见问题</h2><p style="margin-top:12px"><b>这个工具收费吗？</b></p><p class="hint">免费开放使用，每天每个访客有免费次数（AI 换装 3 次、文案与脚本生成 10 次），第二天自动恢复。</p><p style="margin-top:12px"><b>上传的模特照片会被保存吗？</b></p><p class="hint">不会保存你上传的照片。原图只在生成时在内存中转用，服务器不落盘；生成的效果图保存在云端，链接 24 小时内有效，过期后自动失效。</p><p style="margin-top:12px"><b>换装图里的人脸能保持一致吗？</b></p><p class="hint">生成时会逐项锁定脸型、发型、发色、肤色等特征，尽量保持同一个人；建议用正脸清晰、光线均匀、无遮挡的照片，效果最好。</p><p style="margin-top:12px"><b>生成的图和文案可以拿去带货吗？</b></p><p class="hint">可以。商品图来自淘宝联盟公开商品图，发布带货内容时请挂对应的联盟商品链接；模特图请使用本人或已获得授权的照片。</p></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个工具收费吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费开放使用，每天每个访客有免费次数（AI 换装 3 次、文案与脚本生成 10 次），第二天自动恢复。"}}, {"@type": "Question", "name": "上传的模特照片会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会保存你上传的照片。原图只在生成时在内存中转用，服务器不落盘；生成的效果图保存在云端，链接 24 小时内有效，过期后自动失效。"}}, {"@type": "Question", "name": "换装图里的人脸能保持一致吗？", "acceptedAnswer": {"@type": "Answer", "text": "生成时会逐项锁定脸型、发型、发色、肤色等特征，尽量保持同一个人；建议用正脸清晰、光线均匀、无遮挡的照片，效果最好。"}}, {"@type": "Question", "name": "生成的图和文案可以拿去带货吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。商品图来自淘宝联盟公开商品图，发布带货内容时请挂对应的联盟商品链接；模特图请使用本人或已获得授权的照片。"}}]}</script>
+<div id="faq">
+  <div class="sec-head">
+    <div>
+      <span class="sec-kicker">FAQ</span>
+      <div class="sec-h2">常见问题</div>
+    </div>
+    <p class="sec-desc">没答到的，发邮件给客服，工作日 24 小时内回。</p>
+  </div>
+  <div class="faq">
+    <div class="faq-item">
+      <h4>这个工具收费吗？</h4>
+      <p>免费。每天每个访客有免费次数：AI 换装 3 次，文案与脚本生成 10 次，第二天自动恢复。</p>
+    </div>
+    <div class="faq-item">
+      <h4>上传的模特照片会被保存吗？</h4>
+      <p>不会。原图只在生成时在内存中转用，服务器不落盘。生成的效果图存在云端，链接 24 小时内有效，过期自动失效。</p>
+    </div>
+    <div class="faq-item">
+      <h4>换装图里的人脸能保持一致吗？</h4>
+      <p>生成时会锁定脸型、发型、发色、肤色这些特征，尽量保持是同一个人。建议用正脸清晰、光线均匀、无遮挡的照片，效果最好。</p>
+    </div>
+    <div class="faq-item">
+      <h4>生成的图和文案能拿去带货吗？</h4>
+      <p>可以。商品图来自淘宝联盟公开商品图，发布时挂对应的联盟商品链接；模特图请用本人或已获授权的照片。</p>
+    </div>
+  </div>
+</div>
+
   <p class="muted" style="text-align:center;margin:18px auto 0;max-width:760px">本站商品链接为淘宝联盟推广链接：你通过链接下单购买后，本站可能获得少量佣金，不会增加你的购买价格。</p>
   <div class="card">
     <h2>站长通道</h2>
@@ -231,8 +356,26 @@
     <input type="password" id="adminCode" placeholder="站长口令（可留空）">
   </div>
 
-  <p class="muted" style="text-align:center;margin-top:26px">AI 换装带货工坊 · 免费开放：换装 3 次/天、文案脚本 10 次/天（按 IP 计）· 模特照片仅用于本次生成、不保存 · 商品图来自淘宝推广素材</p>
 </div>
+
+<div class="final">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="final-card">
+      <div>
+        <h3>先挑一件，试一张看看</h3>
+        <p>免费，不用注册。每天 3 次换装，够你挑出能发的那张。</p>
+      </div>
+      <a href="#step1">开始换装 →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-line">AI 换装带货工坊 · 选款、换装、文案、脚本一站做完 · 免费开放 · <a href="https://gxccz.com/">← 返回工具导航</a></div>
+  <div class="foot-line muted">客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（使用问题、图片异常请发邮件） · <a href="https://gxccz.com/privacy/">隐私与条款</a></div>
+  <div class="foot-line muted" style="margin-top:6px;font-size:12px">本站商品链接为淘宝联盟推广链接：你通过链接下单后，本站可能获得少量佣金，不会增加你的购买价格。</div>
+</footer>
+
 <script>
   var $ = function (id) { return document.getElementById(id); };
   // HTML 转义：商品标题来自淘宝联盟，含引号/尖括号会破坏属性与结构

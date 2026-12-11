@@ -9,7 +9,7 @@
 <meta property="og:title" content="转写纪要 · 录音转文字 + AI 会议纪要">
 <meta property="og:description" content="录音拖进来，文字和纪要出去：摘要、结论、待办事项、议题时间轴，一次到位。">
 <meta property="og:url" content="https://gxccz.com/zhuanxie/">
-<link rel="stylesheet" href="assets/style.css?v=20261113a">
+<link rel="stylesheet" href="assets/style.css?v=20261211a">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D42VZR6VMX"></script>
 <script>
@@ -23,10 +23,11 @@
 
 <nav class="top">
   <div class="wrap">
-    <span class="logo">转写<b>纪要</b></span>
-    <a class="n" href="#tool">工具</a>
-    <a class="n" href="#how">怎么用</a>
-    <a class="n" href="#pricing">定价</a>
+    <a class="n nav-back" href="https://gxccz.com/">← 返回工具导航</a>
+    <a class="logo" href="https://gxccz.com/zhuanxie/">转写<b>纪要</b></a>
+    <a class="n hide-m" href="#tool">工具</a>
+    <a class="n hide-m" href="#how">怎么用</a>
+    <a class="n hide-m" href="#pricing">定价</a>
     <span class="sp"></span>
     <span class="tag" id="lic-info" style="display:none"></span>
     <span class="tag" id="quota-pill">免费试用 5 分钟</span>
@@ -35,16 +36,22 @@
 
 <header class="hero">
   <div class="wrap">
-    <h1>录音拖进来<br><b>文字和纪要</b>一起出去</h1>
-    <p class="sub">会议、访谈、课程录音，上传后自动转成带时间戳的文字稿，并生成一份能直接发群里的会议纪要：摘要、结论、待办事项、议题时间轴，一次到位。</p>
+    <span class="eyebrow">录音转文字 · 会议纪要</span>
+    <h1>一段录音，<br>转成<b>文字稿</b>和一份纪要</h1>
+    <p class="sub">会议、访谈、课程录音，上传后转成带时间戳的文字稿，再生成一份能直接发群里的纪要：摘要、结论、待办事项、议题时间轴。</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#tool">免费试用 5 分钟 →</a>
-      <a class="btn" href="#pricing">看定价</a>
+      <a class="btn btn-primary btn-lg" href="#tool">免费试用 5 分钟 →</a>
+      <a class="btn btn-lg" href="#pricing">看定价</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>5</b><span>分钟免费试用 / 不用注册</span></div>
+      <div><b>600</b><span>分钟起 / 月卡额度</span></div>
+      <div><b>3</b><span>台设备 / 同一份授权</span></div>
     </div>
   </div>
 </header>
 
-<section id="tool" style="padding-top:8px">
+<section id="tool" class="sec-tight">
   <div class="wrap">
     <div class="desk">
       <div class="drop" id="drop">
@@ -72,23 +79,28 @@
 
 <section id="how">
   <div class="wrap">
-    <h2>三步，从录音到纪要</h2>
-    <p class="cap">开会的人最烦的就是会后整理——这一步交给机器</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">HOW IT WORKS</span>
+        <h2>三步，从录音到纪要</h2>
+      </div>
+      <p class="sec-desc">上传到出结果，中间不用管。转写在云端跑，关掉页面回来还能看。</p>
+    </div>
     <div class="steps">
       <div class="step">
         <div class="no">01</div>
         <h3>上传录音</h3>
-        <p>手机录音笔、微信语音导出、会议录像的音频都行。超过 25MB 的大文件会自动切片，几个小时的录音也能转。</p>
+        <p>手机录音、录音笔、微信语音导出、会议录像的音频都行。超过 25MB 的文件会自动切片，几个小时的录音也能转。</p>
       </div>
       <div class="step">
         <div class="no">02</div>
-        <h3>自动转写</h3>
-        <p>语音转文字并打上时间戳，生成可搜索、可复制的文字稿。转写在云端完成，关掉页面回来还能看结果。</p>
+        <h3>转成文字稿</h3>
+        <p>语音转文字并打上时间戳，生成可搜索、可复制的文字稿，原文能直接下载成 .txt 存档。</p>
       </div>
       <div class="step">
         <div class="no">03</div>
-        <h3>出纪要</h3>
-        <p>摘要、拍板的结论、谁该做什么的待办清单、议题推进的时间轴，一页看完。纪要和转写稿都能一键下载 .txt 存档。</p>
+        <h3>生成纪要</h3>
+        <p>摘要、会上拍板的结论、谁该做什么的待办清单、议题推进的时间轴，一页看完，同样能下载存档。</p>
       </div>
     </div>
   </div>
@@ -96,8 +108,13 @@
 
 <section id="pricing">
   <div class="wrap">
-    <h2>定价</h2>
-    <p class="cap">按转写分钟数扣额度，不按次、不按文件数；没用完的额度不清零（有效期内）</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">PRICING</span>
+        <h2>定价</h2>
+      </div>
+      <p class="sec-desc">按分钟扣额度，不按次也不按文件数；有效期内没用完的不清零。</p>
+    </div>
     <div class="prices">
       <div class="price">
         <h3>月卡</h3>
@@ -134,16 +151,23 @@
         <button class="btn btn-block" data-buy="L">立即支付 ¥199</button>
       </div>
     </div>
+    <p class="price-note">微信扫码支付，付款成功后自动开通。按音频时长向上取整到分钟扣额度，转写或纪要生成失败自动退回。</p>
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
+<section id="faq">
   <div class="wrap">
-    <h2>常见问题</h2>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">FAQ</span>
+        <h2>常见问题</h2>
+      </div>
+      <p class="sec-desc">没答到的，发邮件给客服，工作日 24 小时内回。</p>
+    </div>
     <div class="faq">
       <div class="faq-item">
         <h4>额度怎么扣？</h4>
-        <p>按音频实际时长向上取整到分钟扣（比如 12 分 20 秒扣 13 分钟）。提交时预扣，转写或纪要生成失败会自动退回，一分钱不扣。免费试用是每台设备共 5 分钟。</p>
+        <p>按音频实际时长向上取整到分钟扣，比如 12 分 20 秒扣 13 分钟。提交时预扣，转写或纪要生成失败自动退回。免费试用是每台设备共 5 分钟。</p>
       </div>
       <div class="faq-item">
         <h4>我的录音会被保存吗？</h4>
@@ -154,8 +178,12 @@
         <p>普通话、英语识别效果最好；带口音的普通话也能转，但专有名词、人名可能出错，纪要里的待办负责人建议核对一遍。方言为主的录音效果不保证。</p>
       </div>
       <div class="faq-item">
-        <h4>一枚凭证能在几台设备上用？</h4>
-        <p>最多 3 台（手机、电脑、平板正好）。第 4 台打开时会自动退出登录状态；换了新设备又超限，联系客服凭订单解绑旧设备即可。</p>
+        <h4>和「双语字幕」有什么区别？</h4>
+        <p>双语字幕是给视频配中英字幕，导出 .srt 导入剪辑软件；转写纪要是把录音转成文字稿，再生成摘要、结论和待办。要字幕用<a href="https://gxccz.com/srt/">双语字幕</a>，要文字稿和纪要用这个。</p>
+      </div>
+      <div class="faq-item">
+        <h4>一个授权能在几台设备上用？</h4>
+        <p>最多 3 台，手机、电脑、平板正好。第 4 台打开时会自动退出登录；换了新设备又超限，发邮件凭订单解绑旧设备就行。</p>
       </div>
       <div class="faq-item">
         <h4>付完款怎么开通？</h4>
@@ -165,8 +193,23 @@
   </div>
 </section>
 
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div>
+        <h3>先传一段 5 分钟的录音试试</h3>
+        <p>不用注册，免费额度按设备算。觉得好用再开通。</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="#tool">免费试用 5 分钟 →</a>
+    </div>
+  </div>
+</section>
+
 <footer>
-  <div class="wrap">转写纪要 · 录音转文字 × AI 会议纪要 · 工具化交付 · <a href="#tool">回到工具</a><br>客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（退款、换设备、恢复开通请发邮件） · <a href="https://gxccz.com/privacy/">隐私与条款</a><br>只要给视频配双语字幕？试试 <a href="https://gxccz.com/srt/">双语字幕</a>（每天免费 3 次）</div>
+  <div class="wrap">
+    <div class="foot-line">转写纪要 · 录音转文字 + AI 会议纪要 · 工具化交付 · <a href="https://gxccz.com/">← 返回工具导航</a></div>
+    <div class="foot-line muted">客服邮箱：<a href="mailto:kefu@gxccz.com">kefu@gxccz.com</a>（退款、换设备、恢复开通请发邮件） · <a href="https://gxccz.com/privacy/">隐私与条款</a></div>
+  </div>
 </footer>
 
 <div class="modal-mask" id="pay-mask">
@@ -196,7 +239,7 @@
   </div>
 </div>
 
-<style>.faqx{width:min(1120px,92%);margin:28px auto 8px;padding:20px 22px;border:1px solid rgba(201,162,75,.35);border-radius:12px}.faqx h2{font-size:19px;margin:0 0 10px}.faqx h3{font-size:15px;margin:14px 0 4px}.faqx p{font-size:14px;line-height:1.75;opacity:.85;margin:0}</style><section class="faqx"><h2>常见问题</h2><h3>能转写多长的内容？</h3><p>免费试用 5 分钟；付费套餐按分钟计：月卡 600 分钟、年卡 4000 分钟、终身卡 12000 分钟。</p><h3>转写结果包含什么？</h3><p>两份：一份逐字全文转写，一份结构化纪要（议题、结论、待办事项）。</p><h3>支持哪些场景？</h3><p>会议录音、访谈、课程、播客等语音内容，上传音频或视频文件即可。</p><h3>转写准确率怎么样？</h3><p>普通话清晰录音效果最好；方言口音、多人同时说话会影响准确率，重要场合建议人工核对一遍。</p></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "能转写多长的内容？", "acceptedAnswer": {"@type": "Answer", "text": "免费试用 5 分钟；付费套餐按分钟计：月卡 600 分钟、年卡 4000 分钟、终身卡 12000 分钟。"}}, {"@type": "Question", "name": "转写结果包含什么？", "acceptedAnswer": {"@type": "Answer", "text": "两份：一份逐字全文转写，一份结构化纪要（议题、结论、待办事项）。"}}, {"@type": "Question", "name": "支持哪些场景？", "acceptedAnswer": {"@type": "Answer", "text": "会议录音、访谈、课程、播客等语音内容，上传音频或视频文件即可。"}}, {"@type": "Question", "name": "转写准确率怎么样？", "acceptedAnswer": {"@type": "Answer", "text": "普通话清晰录音效果最好；方言口音、多人同时说话会影响准确率，重要场合建议人工核对一遍。"}}]}</script>
+
 <div id="toast"></div>
 
 <script src="assets/license.js?v=20261113a"></script>
