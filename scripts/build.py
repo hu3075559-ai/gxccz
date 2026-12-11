@@ -93,6 +93,15 @@ def faq_ld(faqs):
                           "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     return f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
 
+def article_ld(q, url):
+    ld = {"@context": "https://schema.org", "@type": "Article",
+          "headline": q["kw"], "description": q["lead"], "inLanguage": "zh-CN",
+          "mainEntityOfPage": url,
+          "author": {"@type": "Organization", "name": "工序查查站"},
+          "publisher": {"@type": "Organization", "name": "工序查查站", "url": "https://gxccz.com/"},
+          "datePublished": q.get("date", SITE["verified"]), "dateModified": q.get("date", SITE["verified"])}
+    return f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+
 def crumb_ld(items):
     # Google 要求 BreadcrumbList 的每个 ListItem 都带 item（URL），缺了就报
     # “未填写字段 item”结构化数据问题。中间层级（工序分类/热门问答）没有独立
@@ -157,7 +166,8 @@ for q in QA_PAGES:
         qa_extra = "\n" + qa_extra
     title = f"{q['kw']} - 工序查查站"
     desc = q["lead"][:110]
-    body = f"""{head(title, desc, url, faq_ld(q['faq']) + crumb_ld([("工序库", C + "/"), ("热门问答", None), (q['name'], url)]))}
+    art = article_ld(q, url) if q.get("is_article") else ""
+    body = f"""{head(title, desc, url, art + faq_ld(q['faq']) + crumb_ld([("工序库", C + "/"), ("热门问答", None), (q['name'], url)]))}
 <body>
 {header()}
 <main>
