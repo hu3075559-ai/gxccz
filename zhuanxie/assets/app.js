@@ -211,16 +211,33 @@
         return '<li><b>' + esc(t.time) + '</b> ' + esc(t.text) + '</li>';
       }).join('') + '</ul>';
     }
+    var quiz = Array.isArray(m.quiz) ? m.quiz : [];
     html += '<div class="rbtns"><button class="btn btn-sm" id="cp-minutes">复制纪要</button>'
       + '<button class="btn btn-sm" id="dl-minutes">下载纪要 .txt</button>'
       + '<button class="btn btn-sm" id="cp-trans">复制转写全文</button>'
-      + '<button class="btn btn-sm" id="dl-trans">下载转写稿 .txt</button></div></div>';
+      + '<button class="btn btn-sm" id="dl-trans">下载转写稿 .txt</button>'
+      + (quiz.length ? '<button class="btn btn-sm" id="cp-quiz">复制自测题</button>'
+      + '<button class="btn btn-sm" id="dl-quiz">下载自测题 .txt</button>' : '')
+      + '</div></div>';
+    if (quiz.length) {
+      html += '<div class="tcard"><h3 class="rtitle">自测题（据本段录音生成 · ' + quiz.length + ' 题）</h3>';
+      quiz.forEach(function (q, i) {
+        html += '<div class="quiz-q"><b>' + (i + 1) + '. ' + esc(q.q) + '</b><ul class="quiz-opts">'
+          + (q.options || []).map(function (o, oi) { return '<li>' + 'ABCD'[oi] + '. ' + esc(o) + '</li>'; }).join('')
+          + '</ul><p class="quiz-ans">答案：' + 'ABCD'[q.answer] + '　' + esc(q.explain || '') + '</p></div>';
+      });
+      html += '</div>';
+    }
     html += '<details class="tcard trans"><summary>转写全文（带时间戳）</summary><pre>' + esc(j.timelineText || j.transcript || '') + '</pre></details>';
     z.innerHTML = html;
     $('#cp-minutes').onclick = function () { copyText(minutesText(j)); };
     $('#cp-trans').onclick = function () { copyText(j.timelineText || j.transcript || ''); };
     $('#dl-minutes').onclick = function () { download('会议纪要.txt', minutesText(j)); };
     $('#dl-trans').onclick = function () { download('转写稿.txt', (j.timelineText || j.transcript || '')); };
+    if (quiz.length) {
+      $('#cp-quiz').onclick = function () { copyText(quizText(j)); };
+      $('#dl-quiz').onclick = function () { download('自测题.txt', quizText(j)); };
+    }
     z.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function minutesText(j) {
@@ -245,6 +262,17 @@
       m.timeline.forEach(function (t) { out.push(t.time + ' ' + t.text); });
       out.push('');
     }
+    return out.join('\n');
+  }
+  function quizText(j) {
+    var quiz = (j.minutesDoc && Array.isArray(j.minutesDoc.quiz)) ? j.minutesDoc.quiz : [];
+    var out = ['自测题（据本段录音生成）', '================', ''];
+    quiz.forEach(function (q, i) {
+      out.push((i + 1) + '. ' + q.q);
+      (q.options || []).forEach(function (o, oi) { out.push('   ' + 'ABCD'[oi] + '. ' + o); });
+      out.push('   答案：' + 'ABCD'[q.answer] + '　' + (q.explain || ''));
+      out.push('');
+    });
     return out.join('\n');
   }
   function copyText(text) {

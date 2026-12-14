@@ -78,6 +78,12 @@ section .cap{color:var(--tx3);text-align:center;margin-top:8px;font-size:14px}
 .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 details.trans summary{cursor:pointer;font-size:14.5px;font-weight:600}
 details.trans pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.8 inherit;color:var(--tx2);margin-top:12px;max-height:480px;overflow:auto}
+.quiz-q{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.quiz-q:last-child{border-bottom:none}
+.quiz-q>b{font-size:14.5px;color:var(--tx);line-height:1.6}
+.quiz-opts{list-style:none;margin:8px 0 4px}
+.quiz-opts li{font-size:14px;color:var(--tx2);padding:3px 0 3px 4px}
+.quiz-ans{font-size:13px;color:var(--acc2);margin-top:4px}
 
 /* 交付三步 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
